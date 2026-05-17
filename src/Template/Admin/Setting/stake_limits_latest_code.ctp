@@ -1,0 +1,392 @@
+<?php
+    use Cake\View\Helper\HtmlHelper;
+    use Cake\View\Helper\FormHelper;
+    use Cake\View\Helper\UrlHelper;
+    
+?>
+<?php $currentDate = date('Y-m-d');
+     
+      $date = $currentDate;
+      $date = strtotime($date);
+      $date = strtotime("+7 day", $date);
+      $severnDate =  date('Y-m-d', $date); 
+    //   echo "<pre>";
+    //   print_r($dailyStakeInterest->setting_value); die;
+?>
+<div class="content-wrapper stakeLimit">
+    <section class="content-header">
+        <h1> Define Daily Stake Limits </h1>
+        <ol class="breadcrumb">
+            <li><a href="/admin"><i class="fa fa-dashboard"></i> Home</a></li>
+            <li class="active">Stake Limits</li>
+        </ol>
+    </section>
+    <section class="content">
+        <div class="row">
+            <div class="col-md-12">
+			<div class="box-header with-border">
+<!--                        <h3 class="box-title">Stake Limits</h3>-->
+                    </div>
+                <!-- Horizontal Form -->
+                <div class="box box-primary">
+                    
+                    <!-- /.box-header -->
+                    <!-- form start -->
+                    <div class="box-body">
+                        <?php echo $this->Flash->render(); ?>
+                        <?php echo $this->Form->create('', ['`url' => '', "id" => "stake-limit-form", "class" => "form-horizontal"]); ?>
+						<div class="row">
+                            <div class="form-group col-sm-6 has-feedback">
+                                <label for="min_stake_limit" class="control-label">Minimum Stake Limit</label>
+                                
+                                    <?php echo $this->Form->input('min_stake_limit', array('class' => 'form-control', "placeholder" => "Minimum Stake Limit", 'label' => false, 'value' => $minStakeLimit)); ?>
+                                    <small><i class="fa fa-info-circle"></i></i><i> Minimum stake limit is the number of minimum tokens that a user can put on stake.</i></small>
+                                
+                            </div>
+                            <div class="form-group col-sm-6 has-feedback">
+                                <label for="max_stake_limit" class="control-label">Maximum Stake Limit</label>
+                                
+                                    <?php echo $this->Form->input('max_stake_limit', array('class' => 'form-control', "placeholder" => "Maximum Stake Limit", 'label' => false, 'value' => $maxStakeLimit)); ?>
+                                    <small><i class="fa fa-info-circle"></i></i><i> Maximum stake limit is the number of maximum tokens that a user can put on stake. 0 means that the no maximum limit will be applicable.</i></small>
+                                
+                            </div>
+							</div>
+                            <div class="form-group has-feedback">
+                                <div class="col-sm-12">
+                                    <button type="submit" class="btn btn-info pull-right">Save</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- /.box-body -->
+                    <div class="box-footer">
+                    </div>
+                </div>
+            </div>
+        
+        <?php
+        if(!empty($stakeConfiguration)){
+            $data = json_decode($stakeConfiguration->setting_value);
+        }else{
+            $data = array();
+        }
+
+        ?>
+
+<div class="col-md-12">
+		<section class="content-header paddLeft">
+		<!--<div class="box-header with-border">
+        <h3 class="box-title"> Define Token Values </h3>
+		</div>-->
+       </section>
+            <div class="bxx_">
+				<div class="box-header with-border">
+        <h3 class="box-title"> Define Token Values </h3>
+		</div>
+                <div class="box box-primary">
+                    <?php echo $this->Form->create('', ['url' => $this->Url->build(["controller" => "Setting", "action" => 'stakeConfiguration']), "id" => "stake-amount-percentage", "class" => "form-horizontal"]); ?>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="row mt-3">
+                                    <div class="col-sm-4 text-center">
+                                        <label for="min_stake_limit" class="control-label">AUD Amount</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <?php echo $this->Form->input('aud_amount', array('class' => 'form-control', "onkeypress"=>"return checkValidate(this, event)", "placeholder" => "AUD Amount", 'label' => false, 'value' => isset($data->aud_amount) ? $data->aud_amount : '')); ?>
+                                    </div>
+                                </div>
+								<div class="row mt-3">
+                                    <div class="col-sm-4 text-center">
+                                        <label for="min_stake_limit" class="control-label">AUDE Amount</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <?php echo $this->Form->input('aude_amount', array('class' => 'form-control',  "onkeypress"=>"return checkValidate(this, event)", "placeholder" => "AUDE Amount", 'label' => false, 'value' => isset($data->aude_amount) ? $data->aude_amount : '')); ?>
+                                    </div>
+                                </div>
+								 <div class="row mt-3">
+                                    <div class="col-sm-4 text-center">
+                                        <label for="min_stake_limit" class="control-label">AUDB Amount</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <?php echo $this->Form->input('audb_amount', array('class' => 'form-control',   "onkeypress"=>"return checkValidate(this, event)", "placeholder" => "AUDB Amount", 'label' => false, 'value' => isset($data->audb_amount) ? $data->audb_amount : '')); ?>
+                                    </div>
+                                </div>
+							</div>
+							<div class="col-sm-6">
+								<div class="row mt-3">
+								<div class="col-sm-4 text-center">
+									<label for="min_stake_limit" class="control-label">DGR Amount</label>
+								</div>
+								<div class="col-sm-8">
+									<?php echo $this->Form->input('dgp_amount', array('class' => 'form-control',  "onkeypress"=>"return checkValidate(this, event)", "placeholder" => "DGR Amount", 'label' => false, 'value' => isset($data->dgp_amount) ? $data->dgp_amount : '')); ?>
+								</div>
+							</div>
+							<div class="row mt-3">
+							<div class="col-sm-4 text-center">
+                            <label for="min_stake_limit" class="control-label">DGR Amount</label>
+							</div>
+                            <div class="col-sm-8">
+                                <?php echo $this->Form->input('dgr_amount', array('class' => 'form-control',  "onkeypress"=>"return checkValidate(this, event)", "placeholder" => "DGR Amount", 'label' => false, 'value' => isset($data->dgr_amount) ? $data->dgr_amount : '')); ?>
+                            </div>
+							</div>
+							<div class="row mt-3">
+							<div class="col-sm-4 text-center">
+                            <label for="min_stake_limit" class="control-label">MOQ Amount</label>
+							</div>
+                            <div class="col-sm-8">
+                                <?php echo $this->Form->input('moq_amount', array('class' => 'form-control',  "onkeypress"=>"return checkValidate(this, event)", "placeholder" => "MOQ Amount", 'label' => false, 'value' => isset($data->moq_amount) ? $data->moq_amount : '')); ?>
+                            </div>
+							</div>
+						</div>      
+					</div>
+                    </div>
+                    <div class="form-group has-feedback text-right mt-20">
+                        <button type="submit" class="btn btn-info">Save</button>
+                    </div>
+                    </form>
+                
+                </div>
+            </div>
+        </div>
+<?php  /**
+ * Added By Ashutosh
+ */ ?>
+        <div class="col-md-12">
+        <section class="content-header paddLeft">
+        <h1> Define Daily Stake Interest </h1>
+       </section>
+        <?php  $dailyIntst = json_decode($dailyStakeInterest->setting_value); ?>
+            <div class="bxx_">
+			<div class="box-header with-border">
+					<h3 class="box-title">Select Week Days</h3>
+					<span class="float-right">
+					 <?php
+                    echo $this->Html->link(
+                            'Daily Stake Interest History', '/admin/setting/daily_stake_interest_history', ['escape' => false, "class" => "btn btn-success"]
+                    );
+                    ?> 
+					</span>	
+			</div>
+                <div class="box box-primary">
+                    <?php echo $this->Form->create('', ['url' => $this->Url->build(["controller" => "Setting", "action" => 'stakeConfigurationNew']), "id" => "stake-amount-percentage-new", "class" => "form-horizontal"]); ?>
+                    <div class="form-group">
+					
+                    
+                    <input type="text" class="form-control" name="daterange" id="daterange" aria-describedby="dateHelp" placeholder="Enter Date">
+                    </div>
+                 
+                    <div class="form-group">
+        <div class="table-responsive">
+          <table border="2" class="table" cellspacing="0" align="center" id="myTable">
+          <?php
+           $cudate = $currentDate;
+          if($currentDate>=$dailyIntst->endDate && !empty($dailyIntst->endDate)){  
+            $severnDate = $dailyIntst->endDate;
+            $cudate = $dailyIntst->currentDate;
+          }
+          if(!empty($dailyStakeInterest->setting_value)){
+            //  echo "<pre>";
+            //  print_r($dailyIntst); die;
+              
+              ?>
+              <tr>
+                <td align="center" height="50"	width="100"><b>Day</b></br></td>
+                <td align="center" height="50" width="100">	<b>Date</b>	</td>
+                <td align="center" height="50"	width="100"><b>AUD(%)</b>	</td>
+                <td align="center" height="50"	width="100"><b>AUDE(%)</b>	</td>
+                <td align="center" height="50"	width="100"><b>AUDB(%)</b></td>
+            </tr>
+            <?php 
+            // echo "<pre>";
+            // print_r($dailyIntst->dayData); die;
+            $i=0;
+            foreach($dailyIntst->dayData as $dalyInt){
+                $intDate = date('l',strtotime($dalyInt->interestDate));
+               
+                $css = '';
+                if($currentDate>=$dalyInt->interestDate){
+                    $css = 'disabled';
+                }
+            ?>
+        <tr><td align="center" height="50">
+        <b id="<?php echo $intDate; ?>">Daily Interest Rate - <?php echo $intDate; ?></b></td>
+        <td align="center" id="<?php echo $intDate; ?>" height="50"><?php echo $dalyInt->interestDate; ?></td>
+        <td align="center" height="50"><input type ="text" value="<?php echo $dalyInt->aud; ?>" onkeypress="return checkValidate(this, event)" class="number" id="23_<?php echo $i; ?>" autocomplete="off" stake_type="aud" <?php echo $css; ?> name="aud[]"></td>
+        <td align="center" height="50"><input type ="text" value="<?php echo $dalyInt->aude; ?>"  id="24_<?php echo $i; ?>" stake_type="aude" onkeypress="return checkValidate(this, event)" class="number" autocomplete="off" <?php echo $css; ?> name="aude[]"></td>
+        <td align="center" height="50"><input type ="text" value="<?php echo $dalyInt->audb; ?>"  id="25_<?php echo $i; ?>" stake_type="audb  " onkeypress="return checkValidate(this, event)" class="number" autocomplete="off" <?php echo $css; ?> name="audb[]"></td>
+        </tr>
+		
+	<?php $i++;} } ?>
+	</table>
+   </div>
+                    </div>
+
+
+                    <div class="form-group has-feedback text-right mt-20">
+                        <button type="submit" class="btn btn-info">Save</button>
+                    </div>
+                    </form>
+                </div>
+            </div>
+        
+        </div>
+		</div>
+    </section>
+</div>
+<script type="text/javascript" src="//cdn.jsdelivr.net/bootstrap.daterangepicker/2/daterangepicker.js"></script>
+<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/bootstrap.daterangepicker/2/daterangepicker.css" />
+<script>
+
+$(function() {
+    $('input[name="daterange"]').daterangepicker(
+{
+    locale: {
+      format: 'YYYY-MM-DD',
+      "separator": " to ",
+        "applyLabel": "Apply",
+        "cancelLabel": "Cancel",
+        "fromLabel": "From",
+        "toLabel": "To",
+        "customRangeLabel": "Custom",
+        "weekLabel": "W",
+        "daysOfWeek": [
+            "Su",
+            "Mo",
+            "Tu",
+            "We",
+            "Th",
+            "Fr",
+            "Sa"
+        ],
+    },
+    startDate: '<?php echo $cudate; ?>',
+    endDate: '<?php echo $severnDate; ?>'
+}, 
+function(start, end, label) {
+  //  alert("A new date range was chosen: " + start.format('YYYY-MM-DD') + ' to ' + end.format('YYYY-MM-DD'));
+    var sDate = start.format('YYYY-MM-DD');
+    let dateOne = new Date(start.format('YYYY-MM-DD'));
+    let dateTwo = new Date(end.format('YYYY-MM-DD'));
+    const getDayName = (dayIndex) =>{
+	const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+	return days[dayIndex];
+}
+let htm = '<tr><td align="center" height="50"	width="100"><b>Day</b></br></td>';
+ htm +='<td align="center" height="50" width="100">	<b>Date</b>	</td>';
+ htm +='<td align="center" height="50"	width="100"><b>AUD(%)</b>	</td>';
+ htm +='<td align="center" height="50"	width="100"><b>AUDE(%)</b>	</td>';
+ htm +='<td align="center" height="50"	width="100"><b>AUDB(%)</b></td>';
+ htm +='</tr>';
+    var j=1;
+    for(var i = dateOne; i<= dateTwo; i.setDate(i.getDate()+1)){
+        // variable i will be used to get all dates in range
+        const newD =  String(i.toISOString().slice(0, 10));
+        const dayName = getDayName(i.getDay());
+        if(j==8){
+            break;
+        }
+
+      
+        //console.log(dayName);
+        htm += '<tr><td align="center" height="50">';
+        htm += '<b id="'+dayName+'">Daily Interest Rate - '+dayName+'</b></td>'
+        htm += '<td align="center" id="mon" height="50">'+newD+'</td>'
+		htm += 	'<td align="center" height="50"><input type ="text" onkeypress=';
+        htm += "'return checkValidate(this, event)'";
+        htm += 'class="number" id="23_'+j+'" autocomplete="off" stake_type="aud" name="aud[]"></td>'
+		htm += 	'<td align="center" height="50"><input type ="text" id="24_'+j+'" stake_type="aude" onkeypress=';
+        htm += "'return checkValidate(this, event)'";
+        htm +='class="number" autocomplete="off" name="aude[]"></td>'
+        htm +=    '<td align="center" height="50"><input type ="text" id="25_'+j+'" stake_type="audb  " onkeypress=';
+        htm += "'return checkValidate(this, event)'";
+        htm +=   'class="number" autocomplete="off" name="audb[]"></td>'
+			
+		htm += '</tr>';
+        $("#myTable").html(htm);
+        j++;
+       
+    }  
+ 
+
+});
+});
+
+function checkValidate(el, evt) {
+    var charCode = (evt.which) ? evt.which : event.keyCode;
+    var number = el.value.split('.');
+    if (charCode != 46 && charCode > 31 && (charCode < 48 || charCode > 57)) {
+        return false;
+    }
+   
+    
+    //just one dot
+    if(number.length>1 && charCode == 46){
+         return false;
+    }
+   
+    //get the carat position
+    var caratPos = getSelectionStart(el);
+    var dotPos = el.value.indexOf(".");
+    if( caratPos > dotPos && dotPos>-1 && (number[1].length > 1)){
+        return false;
+    }
+    return true;
+}
+
+//thanks: http://javascript.nwbox.com/cursor_position/
+function getSelectionStart(o) {
+	if (o.createTextRange) {
+		var r = document.selection.createRange().duplicate()
+		r.moveEnd('character', o.value.length)
+		if (r.text == '') return o.value.length
+		return o.value.lastIndexOf(r.text)
+	} else return o.selectionStart
+}
+
+    $(document).ready(function () {
+
+        $.validator.addMethod("greaterThan",
+            function (value, element, param) {
+                var $otherElement = $(param);
+                return parseInt(value, 10) > parseInt($otherElement.val(), 10);
+            },'This should be greater then Minimum Stake Limit.');
+
+        $.validator.addMethod('ge', function(value, element, param) {
+
+            return this.optional(element) || value >= $(param).val();
+        }, 'This should be greater then Minimum Stake Limit Or Leave it blank.');
+
+        $("#stake-limit-form").validate({
+            rules: {
+                min_stake_limit: {
+                    required: true,
+                    number: true,
+                },
+                max_stake_limit: {
+                    required: false,
+                    number: true,
+                    greaterThan: "#min-stake-limit"
+                }
+            },
+        });
+
+
+    });
+</script>
+<script>
+
+</script>
+
+<style>
+    .bxx_{width:100%}
+    .bxx_ .box-primary{padding: 15px;}
+    .mt-20{margin-top:20px}
+	.paddLeft{padding-left:0px;}
+	.paddLeft h1{padding-bottom:8px;}
+	@media(max-width:768px){
+		.stakeLimit .text-center{text-align:left!important;}
+		.box-header {margin-bottom: 0px;}
+		.content-header.paddLeft{padding-top:10px}
+	}
+</style>

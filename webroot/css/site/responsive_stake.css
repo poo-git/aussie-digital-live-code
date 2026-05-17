@@ -1,0 +1,55 @@
+@media(max-width:1169px){
+.bannerHd strong{ font-size:38px;}
+.bannerHd > span{ font-size:22px;}
+}
+@media(max-width:1023px){
+.bannerFrmBx {width: 280px; padding: 15px 15px; border-radius: 6px;}
+.banner_left {width: calc(100% - 310px);}
+.bannerHd strong {font-size: 26px;}
+.bannerHd > span {font-size: 17px;}
+.bannerCont strong{ font-size:22px;}
+.bannerCont p { line-height: 26px; font-size: 20px;}
+.platformList li i{width: 180px; height: 180px;}
+.platformList li i span{ font-size:25px;}
+.platformList li > span {font-size: 13px; line-height: 20px;}
+.mediapartList li {height: 80px; max-width: 24%;}
+.headerInn {height: 80px;}
+.header-Left {padding: 8px 0;}
+.header-Right {padding: 16px 0;}
+}
+@media(max-width:767px){
+.banner_left {width: 100%; float: none; padding-bottom:20px;}
+.bannerInn{ padding:30px 0;}
+.bannerFrmBx {width: 100%; float:none;text-align:center;}
+#particle-canvas{width: 100%; height: 920px;}
+.bannerBx{height: 920px; position: relative;}
+footer{ padding:15px 0;}
+}
+@media(max-width:639px){
+.signupInp {height: 40px;}
+.signupBtn{ height:42px;}
+.bannerHd {padding-bottom: 15px;}
+.bannerCont strong{border: #63a6c6 solid 2px; line-height: 26px; padding: 10px 40px;}
+.platformList li{ width:100%;}
+.mediapartList li{max-width: 32%;}
+.industryList li{width: 33.33%;}
+.mainHd {font-size:26px; padding-bottom: 25px;}
+}
+
+@media(max-width:479px){
+.bannerHd strong {font-size: 18px;}
+.bannerHd > span {font-size: 12px;}
+.bannerCont strong {font-size: 16px; padding: 10px 20px !important;}
+.bannerCont p {  padding-top: 0px; line-height: 27px; font-size: 18px;}
+.bannerBx {height: 778px;}
+#particle-canvas {height: 778px;}
+.mediapartList li {max-width: 48%;}
+.industryList li {width: 50%;}
+.mainHd {font-size: 18px; padding-bottom: 15px;}
+.mediapartBg{ padding:40px 0 0 0;}
+footer{ font-size:13px; padding:10px 0;}
+.midSecBx {padding: 40px 0 0 0;}
+.header-Left {width: 125px;}
+.header-Right a{ width:26px;}
+.headerInn {height: 55px;}
+}

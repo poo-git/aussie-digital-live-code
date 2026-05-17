@@ -1,0 +1,952 @@
+@media only screen and (max-width: 1350px){
+    .half-left-line-curves::before {
+        left: 0;
+    }
+    .half-left-line::before {
+        right: 0;
+    }
+}
+
+@media only screen and (max-width: 1169px){
+    .menu-bar > ul > li > a {
+        padding: 23px 8px;
+    }
+    .login-bar > ul > li > a {
+        padding: 5px 20px;
+    }
+    .banner-left p {
+        font-size: 25px;
+    }
+    .banner-left {
+        padding: 45px 32px;
+    }
+    .aussie-digital-left {
+        padding-left: 0;
+    }
+    .join-ico-digital {
+        padding: 50px 0 300px 0;
+    }
+    .sub-heading {
+        font-size: 30px;
+    }
+    .boost-tabs ul li a {
+        padding: 10px 20px;
+    }
+    .staking-group-filled .stroke-img {
+        left: -85px;
+        width: 250px;
+        height: 180px;
+    }
+    .staking-group-filled {
+        padding: 25px 10px 25px 180px;
+    }
+    .road-map-main .road-map-boxes {
+        min-height: 215px;
+    }
+    .funds-allocation {
+        margin: 150px 0 50px;
+    }
+    .ecosystem-box,.funds-allocation{
+        padding: 25px;
+    }
+    .get-in-touch {
+        margin: 50px 0 0 0;
+    }
+    .road-map-main .road-map-boxes span {
+        overflow: hidden;
+        height: 66px;
+    }
+    .about-banner {
+        padding: 125px 0 0 0;
+    }
+    .about-content {
+        margin-top: 15px;
+    }
+    .inner-banner {
+        padding: 40px 0;
+    }
+    .about-right {
+        padding-left: 10px;
+    }
+    .power-of-service-content {
+        padding: 15px;
+    }
+    .news-detail ul li {
+        width: 100%;
+    }
+}
+
+@media only screen and (max-width: 1023px){
+    .login-bar > ul > li {
+        margin-left: 5px;
+    }
+    .login-bar > ul > li > a {
+        padding: 5px 15px;
+    }
+    .sub-heading {
+        font-size: 25px;
+        line-height: 35px;
+    }
+    .boost-tabs ul li a {
+        font-size: 15px;
+    }
+    .ecommerce-group {
+        padding: 15px;
+    }
+    footer .footer-group-1{
+        width: 100%;
+        padding-top: 0;
+        text-align: center;
+        float: none;
+    }
+    footer .footer-group-2 {
+        width: 100%;
+    }
+    footer .footer-group-3 .footer-links ul {
+        padding-top: 0;
+    }
+    footer .footer-group-3 {
+        width: 100%;
+        text-align: center;
+    }
+    .loginBox {
+        padding: 70px 30px 30px 30px;
+        margin-bottom: 40px;
+    }
+    .strategic-partners-list ul li {
+        width: 30%;
+    }
+    .news-banner {
+        padding: 110px 0 0 0;
+    }
+    .news-detail {
+        padding: 20px;
+    }
+}
+
+@media only screen and (max-width: 979px){
+    /*start mobnavBar*/
+    .mobnavBar {
+        border: 1px solid #fff;
+        padding: 7px 3px 4px 8px;
+        position: absolute;
+        right: 10px;
+        top: 26px;
+        width: 40px;
+        display: block;
+        border-radius: 100%;
+        height: 40px;
+        background-color: #0066cc;
+    }
+    .mobnavBar i{background: #fff none repeat scroll 0 0;border-radius: 4px;display: block;height: 2px;margin: 3px 0;width: 75%;}
+    .mobnavBar i:nth-child(2){width:43%;}
+    .mobnavBar i:nth-child(3){width:63%;}
+    .menuBar{background-color:#34c566;left: 0;position: absolute;right: 0;top: 43px;width: 100%; display:none; padding-left:0;}
+    .menuBar > ul{display: inline-block; width: 100%;}
+    .menuBar > ul > li{display: block;}
+    .menuBar > ul > li > a{padding: 16px 13px;text-align: center;}
+
+    .menu-bar {
+        display: none;
+        vertical-align: middle;
+        position: absolute;
+        width: 100%;
+        left: 0;
+        right: 0;
+        top: 90px;
+        background-color: #031126;
+        height: 100vh;
+    }
+    .menu-bar > ul > li {
+        display: block;
+    }
+    .menu-bar > ul > li > a {
+        padding: 10px;
+        text-align: center;
+        border-bottom: 1px solid rgba(135, 135, 135, 0.1);
+        font-size: 15px;
+    }
+    .login-bar {
+        display: inline-block;
+        padding: 18px 51px 18px 0;
+    }
+    .banner-left {
+        padding: 20px 15px;
+    }
+    .banner-left p {
+        font-size: 20px;
+    }
+    .banner-left span {
+        font-size: 30px;
+    }
+    .banner-left text {
+        color: #ffffff;
+        font-size: 19px;
+        line-height: 30px;
+    }
+    .btn {
+        padding: 12px 20px;
+        font-size: 17px;
+    }
+    .banner-right {
+        padding: 12px;
+    }
+    .banner-heads {
+        font-size: 22px;
+    }
+    .current-distribution {
+        margin: 25px 0 0 0;
+    }
+    .current-distribution .current-num {
+        font-size: 28px;
+    }
+    .banner {
+        height: 800px;
+    }
+    .distribution-begins {
+        width: auto;
+    }
+    .aussie-digital-left {
+        padding-top: 0;
+    }
+    .join-ico-digital-left {
+        width: 100%;
+    }
+    .join-ico-digital {
+        padding: 35px 0 300px 0;
+    }
+    .digital-table {
+        width: 500px;
+        margin: 0 auto 30px;
+    }
+    .join-ico-digital-right {
+        width: 100%;
+        float: none;
+    }
+    .join-ico-digital-right img {
+        float: none;
+    }
+    .ecommerce-group-left {
+        width: 100%;
+    }
+    .ecommerce-group-right {
+        width: 100%;
+    }
+    .boost-tabs {
+        float: none;
+    }
+    .boost-tabs ul li {
+        margin-left: 0;
+        margin-right: 20px;
+        margin-top: 10px;
+    }
+    .staking-group-left{
+        width: 100%;
+        margin-bottom: 25px;
+    }
+    .staking-group-right {
+        width: 100%;
+    }
+    .staking-group-filled {
+        min-height: 240px;
+    }
+    .staking-group-filled {
+        width: 90%;
+    }
+    .staking-group {
+        margin: 50px 0;
+    }
+    .staking-group-filled .stroke-img {
+        left: -75px;
+    }
+    .staking-group-filled {
+        padding: 25px 10px 25px 195px;
+    }
+    .get-in-touch-left .contact-box .heads {
+        font-size: 30px;
+    }
+    .contact-list ul li {
+        padding-left: 32px;
+    }
+    .loginBox {
+        width: 700px;
+    }
+    .about-left {
+        width: 100%;
+    }
+    .about-right {
+        width: 100%;
+    }
+    .about-right .heading-group,.about-right p,.inner-banner .heading-group,.power-of-service-content p{
+        text-align: center;
+    }
+    .about-left > img {
+        margin: auto;
+        display: block;
+    }
+    .strategic-partners-list ul li {
+        width: 29%;
+    }
+    .strategic-partners-list ul li::after {
+        right: -12px;
+    }
+    .strategic-partners-list ul li:first-child::before, .strategic-partners-list ul li:nth-child(2)::before, .strategic-partners-list ul li:nth-child(3)::before {
+        width: 95%;
+    }
+    .profile-bar {
+        display: inline-block;
+        position: relative;
+        padding-right: 55px;
+        padding-top: 11px;
+    }
+    .profile-bar .profile-list {
+        width: 230px;
+    }
+}
+
+@media only screen and (max-width: 767px){
+    .banner-left {
+        width: 100%;
+    }
+    .banner-right{
+        width: 100%;
+    }
+    .banner-left span {
+        line-height: 40px;
+    }
+    .banner-left span {
+        margin-bottom: 0;
+    }
+    .banner-left text {
+        margin-bottom: 10px;
+    }
+    .btn {
+        padding: 7px 15px;
+        font-size: 14px;
+    }
+    .aussie-digital {
+        margin-top: 0;
+    }
+    .banner {
+        height: auto;
+    }
+    .aussie-digital {
+        margin-top: 10px;
+    }
+    .aussie-digital-left {
+        width: 100%;
+    }
+    .aussie-digital {
+        padding: 15px;
+    }
+    .aussie-digital-right {
+        width: 100%;
+    }
+    .join-ico-digital {
+        padding: 30px 0 30px 0;
+    }
+    .market-perspectives-groupbox {
+        margin-top: 0;
+    }
+    .heading {
+        font-size: 22px;
+    }
+    .sub-heading {
+        font-size: 21px;
+        line-height: 30px;
+    }
+    .boost-tabs ul li a {
+        font-size: 14px;
+        padding: 5px 20px;
+    }
+    .staking-group-filled .stroke-img {
+        left: 0;
+        right: 0;
+        margin: auto;
+        top: -40px;
+    }
+    .staking-group-filled .stroke-img {
+        width: 195px;
+        height: 143px;
+    }
+    .staking-group-filled {
+        padding: 115px 25px 25px 25px;
+        text-align: center;
+    }
+    .staking-group-filled {
+        width: 100%;
+    }
+    .staking-group-left {
+        width: 100%;
+        margin-bottom: 70px;
+    }
+    .staking-group {
+        margin: 75px 0 30px;
+    }
+    .road-map {
+        padding: 25px 0;
+    }
+    .funds-allocation .heads {
+        font-size: 20px;
+        margin-bottom: 25px;
+    }
+    .funds-allocation p {
+        padding: 20px 0 10px 0;
+    }
+    .funds-allocation {
+        margin: 65px 0 30px;
+    }
+    .ecosystem-box, .funds-allocation {
+        padding: 15px;
+    }
+    .road-map-main .road-map-boxes {
+        min-height: 207px;
+    }
+    .get-in-touch {
+        margin: 25px 0 0 0;
+    }
+    .get-in-touch-left {
+        width: 100%;
+    }
+    .get-in-touch-left .contact-box {
+        padding: 10px;
+    }
+    .get-in-touch-right {
+        width: 100%;
+        margin-top: 15px;
+    }
+    .ecosystem-box p {
+        line-height: 30px;
+    }
+    .contact-us-form .heads {
+        color: #ffffff;
+        font-size: 25px;
+    }
+    .loginBox {
+        width: auto;
+        margin: 55px 10px 10px 10px;
+        padding: 50px 10px 10px 10px;
+        border: 7px solid #0f3460;
+    }
+    .login-icon {
+        height: 85px;
+        width: 85px;
+        top: -45px;
+        border: 3px solid #ffffff;
+    }
+    .login-icon img {
+        width: 35px;
+    }
+    .loginBox .heads {
+        font-size: 22px;
+        margin-bottom: 5px;
+        line-height: 15px;
+    }
+    .loginBox span {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+    .loginBox .login-forms label {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+    .loginBox .login-forms .form-control {
+        height: 35px;
+        padding: 5px 10px;
+    }
+    .loginBox .login-forms .half {
+        width: 100%;
+    }
+    .login-forms .form-group {
+        margin-bottom: 10px;
+    }
+    .forget-pass {
+        font-size: 14px;
+        text-align: left;
+    }
+    .submit-btn input{
+        margin: 0;
+        font-size: 15px;
+        padding: 5px 10px;
+        display: block;
+        width: 100%;
+    }
+    .loginBox .dont-have-account {
+        font-size: 14px;
+    }
+    .loginBox .dont-have-account a {
+        font-size: 14px;
+    }
+    .close-btn {
+        right: -15px;
+        top: -17px;
+        width: 30px;
+        height: 30px;
+    }
+    .mobile-half{
+        margin-bottom: 10px;
+    }
+    .banner-left {
+        text-align: center;
+    }
+    .banner-heads {
+        text-align: center;
+    }
+    .heading-group,.aussie-digital-left p,.funds-allocation .heads,.ecosystem-box p,.ecommerce-group-left p,.funds-allocation p,.get-in-touch-left .contact-box .heads,.contact-us-form .heads{
+        text-align: center;
+    }
+    .inner-heading {
+        font-size: 22px;
+    }
+    .inner-heading > span {
+        font-size: 14px;
+    }
+    .strategic-partners-list ul li {
+        width: 45%;
+    }
+    .strategic-partners-list ul li:first-child::before, .strategic-partners-list ul li:nth-child(2)::before,
+    .strategic-partners-list ul li:nth-child(3)::before, .strategic-partners-list ul li:nth-child(4)::before {
+        position: absolute;
+        content: '';
+        width: 92%;
+        height: 1px;
+        right: 0;
+        left: 0;
+        top: 105%;
+        background-color: #232a36;
+    }
+    .strategic-partners-list ul li::after {
+        width: 0px;
+    }
+    .strategic-partners-list ul li:nth-child(1)::after,.strategic-partners-list ul li:nth-child(3)::after,
+    .strategic-partners-list ul li:nth-child(5)::after {
+        width: 1px;
+        right: 0;
+    }
+    .contact-us-page-main {
+        padding: 20px;
+    }
+    .news-list ul li .news-content > a {
+        font-size: 15px;
+        margin-bottom: 5px;
+        line-height: 25px;
+    }
+    .news-list ul li {
+        margin-bottom: 15px;
+        padding: 15px 15px 15px 185px;
+    }
+    .news-list ul li .news-img {
+        top: 15px;
+        left: 15px;
+        height: 132px;
+        width: 150px;
+    }
+    .news-banner {
+        padding: 110px 0 0 0;
+    }
+    .news-list {
+        margin: 25px 0;
+    }
+    .pagination {
+        margin-bottom: 40px;
+    }
+    .loader {
+        right: 3px;
+        top: 2px;
+        width: 25px;
+    }
+    .input-loader {
+        position: absolute;
+        right: 5px;
+        top: 3px;
+        width: 28px;
+    }
+    .send-loader{
+        right: 3px;
+        top: 3px;
+        width: 30px;
+    }
+    .news-detail h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+    .news-detail img{
+        margin-bottom: 10px;
+    }
+    .news-detail span {
+        font-size: 14px;
+        margin: 10px 0;
+    }
+    .news-detail p {
+        margin-bottom: 10px;
+    }
+    .news-detail h4,.news-detail ul{
+        margin-bottom: 10px;
+    }
+}
+
+@media only screen and (max-width: 639px){
+    .logo > a > img {
+        width: 145px;
+    }
+    .logo > a > img {
+        width: 200px;
+        padding-top: 5px;
+    }
+    .digital-table {
+        width: auto;
+        margin: 0 auto 20px;
+    }
+    .boost-tabs ul li {
+        margin-right: 10px;
+    }
+    .road-map {
+        padding: 10px 0;
+    }
+    .road-map-main .road-map-boxes {
+        width: 100%;
+    }
+    .mob-road-map-boxes{
+        display: none;
+    }
+    .road-map-main .road-map-boxes {
+        min-height: 195px;
+        margin-bottom: 15px;
+    }
+    .road-map-main{
+        display: none;
+    }
+    .road-map-main.mobile-road-map-main{
+        display: block;
+    }
+    .middle-line,.middle-line-last-layer,.only-first-line{
+        position: relative;
+    }
+    .middle-line::after {
+        position: absolute;
+        content: '';
+        width: 4px;
+        height: 100%;
+        background-color: #4d4d4d;
+        right: auto;
+        top: 180px;
+        left: 0;
+        margin: auto;
+        right: 0;
+        z-index: 1;
+    }
+    .only-first-line::after{
+        position: absolute;
+        content: '';
+        width: 4px;
+        height: 100%;
+        background-color: #4d4d4d;
+        right: auto;
+        top: 100%;
+        left: 0;
+        margin: auto;
+        right: 0;
+        z-index: 1;
+    }
+    .middle-line-last-layer::after{
+        z-index: 1;
+    }
+    .road-map-main.mobile-road-map-main .road-map-boxes {
+        min-height: 195px;
+        max-width: 320px;
+        margin: 0 auto 35px;
+        float: none;
+        z-index: 2;
+    }
+    .road-map-main.mobile-road-map-main .road-map-boxes span {
+        overflow: unset;
+        height: auto;
+        background-color: rgba(255,255,255,.9);
+        margin: 0 10px 32px;
+        padding: 14px;
+        z-index: 5;
+        color: #000000;
+    }
+    .road-map-main.mobile-road-map-main .road-map-boxes span:hover {
+        background-color:#0066cc;
+        color: #ffffff;
+    }
+    .funds-allocation-left,.funds-allocation-right{
+        width: 100%;
+    }
+    .funds-allocation .heads{
+        font-size: 22px;
+    }
+    .funds-allocation-left img{
+        margin-bottom: 35px;
+    }
+    footer .footer-group-2 .social-links ul li a {
+        width: 65px;
+    }
+    .query a {
+        right: 15px;
+        bottom: 15px;
+    }
+    .about-banner {
+        padding: 110px 0 0 0;
+    }
+    .strategic-partners-list ul li {
+        width: 100%;
+        margin: 0;
+    }
+    .strategic-partners-list ul li:nth-child(1)::after,.strategic-partners-list ul li:nth-child(3)::after,
+    .strategic-partners-list ul li:nth-child(5)::after {
+        width: 0;
+        right: 0;
+    }
+    .strategic-partners-list ul li:first-child::before, .strategic-partners-list ul li:nth-child(2)::before, 
+    .strategic-partners-list ul li:nth-child(3)::before, .strategic-partners-list ul li:nth-child(4)::before,.strategic-partners-list ul li:nth-child(5)::before {
+        width: 0;
+    }
+    .strategic-partners-list ul li {
+        border-bottom: 1px solid #232a36;
+    }
+    .strategic-partners-list ul li:last-child{
+        border-bottom: 0px solid #232a36;
+    }
+    .news-list ul li .news-img > img {
+        margin: auto;
+        width: auto;
+        display: block;
+        height: 100%;
+    }
+    .news-list ul li .news-img {
+        left: 0;
+        height: 100px;
+        width: 120px;
+        margin: auto;
+        right: 0;
+    }
+    .news-list ul li {
+        margin-bottom: 10px;
+        padding: 125px 10px 10px 10px;
+    }
+    .news-list ul li .news-content > a {
+        margin-bottom: 5px;
+        line-height: 23px;
+        text-align: center;
+    }
+    .news-list ul li .news-content > p,.news-list ul li .news-content > span{
+        text-align: center;
+    }
+    .pagination {
+        margin-bottom: 10px;
+        float: none;
+        text-align: center;
+    }
+    .pagination > ul > li {
+        float: none;
+        margin: 0 1px 5px;
+        display: inline-block;
+    }
+    .news-detail {
+        padding: 10px;
+    }
+    .news-detail h3,.news-detail h4{
+        text-align: center;
+        line-height: 22px;
+        font-size: 15px;
+    }
+    .news-detail span,.news-detail p{
+        text-align: center;
+    }
+}
+
+@media only screen and (max-width: 479px){
+    .news-banner {
+        padding: 80px 0 0 0;
+    }
+    .logo > a > img {
+        width: 145px;
+    }
+    .logo > a > img {
+        width: 120px;
+        padding-top: 0px;
+    }
+    .login-bar {
+        padding: 5px 40px 5px 0;
+    }
+    .login-bar > ul > li {
+        margin-left: 2px;
+    }
+    .login-bar > ul > li > a {
+        padding: 4px 10px;
+        font-size: 11px;
+    }
+    .mobnavBar {
+        padding: 5px 3px 4px 8px;
+        right: 7px;
+        top: 12px;
+        width: 35px;
+        height: 35px;
+    }
+    header {
+        height: 61px;
+        z-index: 25;
+    }
+    header.active{
+        height: 61px;
+        z-index: 25;
+    }
+    .banner-content {
+        padding-top: 61px;
+    }
+    .menu-bar {
+        top: 61px;
+    }
+    .banner-left p {
+        font-size: 14px;
+        line-height: 25px;
+    }
+    .banner-left {
+        padding: 10px 5px;
+    }
+    .banner-left span {
+        font-size: 25px;
+    }
+    .banner-heads {
+        font-size: 17px;
+    }
+    .current-distribution .current-num {
+        font-size: 22px;
+    }
+    .current-distribution .current-adt {
+        font-size: 22px;
+    }
+    .current-distribution .current-received {
+        text-align: left;
+    }
+    .banner-left text {
+        font-size: 16px;
+        line-height: 25px;
+    }
+    .aussie-digital {
+        padding: 10px;
+    }
+    .aussie-digital-right .vedio-box {
+        height: 230px;
+    }
+    .join-ico-digital-left .digital-table table {
+        padding: 10px;
+    }
+    .boost-tabs ul li {
+        display: block;
+    }
+    .boost-tabs ul li a{
+        text-align: center;
+    }
+    .ecosystem-box p {
+        line-height: 25px;
+    }
+    .get-in-touch-left .contact-box .heads {
+        font-size: 25px;
+    }
+    .get-in-touch-left .contact-box .sub-heads {
+        font-size: 15px;
+        margin-bottom: 15px;
+    }
+    .contact-list ul li {
+        margin-bottom: 20px;
+        font-size: 14px;
+        line-height: 24px;
+    }
+    .contact-us-form .heads {
+        font-size: 22px;
+    }
+    .contact-us-form .half {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    .mobile-form-group{
+        margin-bottom: 0;
+    }
+    .get-in-touch-right {
+        margin-bottom: 20px;
+    }
+    footer .footer-group-2 .social-links ul li a {
+        width: 35px;
+        height: 35px;
+    }
+    footer .footer-group-2 .social-links ul li a.facebook {
+        background-position: -15px -18px;
+    }
+    footer .footer-group-2 .social-links ul li a.facebook:hover {
+        background-position: -15px -89px;
+    }
+    footer .footer-group-2 .social-links ul li a.twitter {
+        background-position: -127px -15px;
+    }
+    footer .footer-group-2 .social-links ul li a.twitter:hover {
+        background-position: -127px -86px;
+    }
+    footer .footer-group-2 .social-links ul li a.instagram {
+        background-position: -237px -17px;
+    }
+    footer .footer-group-2 .social-links ul li a.instagram:hover {
+        background-position: -237px -88px;
+    }
+    footer .footer-group-2 .social-links ul li a.youtube {
+        background-position: -345px -15px;
+    }
+    footer .footer-group-2 .social-links ul li a.youtube:hover {
+        background-position: -345px -86px;
+    }
+    footer .footer-group-2 .social-links ul li a.linkedin {
+        background-position: -455px -15px;
+    }
+    footer .footer-group-2 .social-links ul li a.linkedin:hover {
+        background-position: -455px -86px;
+    }
+    .query a {
+        width: 40px;
+        height: 40px;
+    }
+    .aussie-digital-left p {
+        margin-bottom: 10px;
+    }
+    .heading-group {
+        margin-bottom: 15px;
+    }
+    .about-banner {
+        padding: 80px 0 0 0;
+    }
+    .about-right {
+        padding-left: 0;
+    }
+    .about-content {
+        margin-top: 0;
+    }
+    .power-of-service-content {
+        padding: 5px;
+    }
+    .strategic-partners-list ul li {
+        height: 140px;
+    }
+    .power-of-service-content {
+        margin-bottom: 40px;
+    }
+    .inner-banner {
+        padding: 20px 0;
+    }
+    .profile-bar {
+        padding-right: 43px;
+        padding-top: 5px;
+    }
+    .profile-bar .profile-box {
+        width: 30px;
+        height: 30px;
+    }
+    .profile-bar > span {
+        padding-left: 2px;
+        font-size: 11px;
+    }
+    .profile-bar > span > img {
+        padding-left: 2px;
+        width: 12px;
+    }
+}

@@ -1,0 +1,305 @@
+@media (max-width: 1600px) {
+    .logo {padding: 5px 0px;}
+    .menu li {padding: 0px 15px;}
+    .menu li a {font-size: 14px; padding: 24px 0px;}
+    .subNav li a {padding: 4px 10px;}
+    .drop-icon {top: 23px;}
+    .header-btnwrapper a {padding: 6px 0px;}
+    .header-btnwrapper {max-width: 210px;}
+    .login-midsection {min-height: calc(100vh - 151px);}
+    .login-leftBox {padding-top: 50px; padding-bottom: 50px;}
+
+    .topbar-socialicon-box li {margin-right: 5px;}
+    .topbar-socialicon-box li a {padding: 10px;}
+    .topbar-nav ul li a {padding-top: 12px; padding-bottom: 12px;}
+
+    .newsList-wrappers .card-title {font-size: 15px;}
+    .newsList-wrappers .card-text, .news-readmore, .cf-inner {font-size: 13px;}
+    .newsList-wrappers .card-footer {padding-top: 10px; padding-bottom: 10px;}
+
+    .stakingNow-btn a {font-size: 16px; padding: 10px 20px;}
+}
+@media (max-width: 1440px) {
+    .home-banner-wrapper {padding: 70px 0px;}
+    .home-banner-inner {max-width: 800px; padding: 35px;}
+    .homebanner-HD {font-size: 35px;}
+    .homebanner-cont {font-size: 14px; line-height: 24px; padding: 20px 0px 35px;}
+    .homebanner-btn ul li a {padding: 6px 15px;}
+
+    .ptb-100 {padding-top: 70px; padding-bottom: 70px;}
+    .custom-btn {padding: 6px 15px;}    
+    .section-HD {font-size: 35px;}
+    .section-title {font-size: 16px;}
+    .section-cont {font-size: 14px; line-height: 24px;}
+
+    .revolution-slider {margin-top: 70px;}
+    .what-ad-HD {font-size: 24px;}
+    .what-ad-cont {font-size: 14px; line-height: 24px; padding-bottom: 50px;}
+    .aboutus-subtitle {font-size: 16px;}
+    .aboutus-contBox {font-size: 14px; line-height: 24px; max-width: 480px;}
+    .tradezyEcommerce-contBox {font-size: 14px; line-height: 24px; padding: 35px 35px; max-width: 525px;}
+    .mediaProgram-section .card-body {padding-bottom: 35px;}
+    .mediaProgram-section .card-title {font-size: 24px;}
+    .mediaProgram-section .card-subtitle {font-size: 15px;}
+    .mediaProgram-section .card-text {font-size: 14px; line-height: 24px;}
+    .advertising-section {padding: 55px 0px;}
+
+    .aboutusImage-box:after {height: calc(100% - 40px);}
+    .chart-HD {font-size: 24px;}
+    .unsoldTokens-txt {font-size: 14px; line-height: 24px;}
+    .timeline-year {font-size: 28px; top: -60px;}
+    .tileline-yearlist .timeline-box:before {top: -18px; width: 25px; height: 25px;    border: 4px solid #3399cc;}
+    .timeline-quarter-box h3 {font-size: 15px; margin-bottom: 10px;}
+    .timeline-quarter-box {font-size: 14px; margin-top: 15px;}
+    .tmq-image {max-width: 70px; margin-bottom: 0px;}
+    .timeline-quarter-box ul li {font-size: 12px;}
+
+    .icoSale-HD {padding: 10px;}
+    .tm-info {font-size: 14px; padding: 10px;}
+    .tm-info h4 {font-size: 21px;}
+
+    footer {padding: 25px 0px;}
+    .footer-HD {font-size: 18px; padding: 20px 0px;}
+    .contact-info-box .footer-nav li, 
+    .footer-nav.social-info-box li {margin-bottom: 15px;}
+    .footer-nav li {margin-bottom: 5px;}
+    .footer-nav li a {font-size: 12px;}
+    .footer-copyright {font-size: 12px; padding: 10px 0px;}
+
+    /* Inner pages */
+    .inner-topBanner .page-HD {font-size: 50px;}
+    .content-box {font-size: 14px; line-height: 24px;}
+    .content-box p {margin-bottom: 15px;}
+
+    .feature-section .feature-list li {font-size: 14px; line-height: 24px; margin-bottom: 30px;}
+    .feature-section .feature-list li:last-child {margin-bottom: 0px;}
+    .featureLeft-list .feature-icon {margin-left: auto;}
+    .feature-icon {max-width: 40px;}
+    .feature-section .feature-list li h4 {font-size: 21px;}
+
+    .login-leftBox .section-HD {margin-bottom: 20px;}
+    .login-leftBox {font-size: 14px;}
+    .form-control.input-field {padding: 8px 10px;}
+    .remember-me {width: 19px; height: 19px;}
+    .fp a, .rm {font-size: 12px;}
+    .btn.submit-btn {font-size: 14px; padding: 8px 10px;}
+    .tac.dont-have-ac {font-size: 14px;}
+
+    /* Staking page */
+    .staking-banner-HD {font-size: 60px; margin-bottom: 15px;}
+    .staking-banner-title {font-size: 22px; margin-bottom: 15px;}
+    .staking-bannerCont {font-size: 16px;}
+
+    .rewardBonus-in {max-width: 200px; margin: auto;}
+    .rewardBonus-val {font-size: 45px;}
+    .rewardBonus-HD {font-size: 21px;}
+}
+@media (max-width: 1199px) {
+    .header-btnwrapper {width: 180px;}
+    .header-btnwrapper a {padding: 5px 0px;}
+    .menu li {padding: 0px 14px;}
+    .menu li a {font-size: 13px;}
+	.clearfix .logo img { max-width: 141px;padding: 5px 0px;}
+	.staking-banner-HD { font-size: 25px;}
+
+    .form-control.input-field {padding: 6px 10px; font-size: 12px;}
+    .btn.submit-btn {font-size: 13px; padding: 6px 10px;}
+    .tac.dont-have-ac {font-size: 12px;}
+    .login-leftBox {padding-top: 70px; padding-bottom: 0px;}
+    .login-leftBox .section-HD {margin-bottom: 10px;}
+
+    .newsList-wrappers .card-title {min-height: 55px;}
+
+    .staking-banner-HD {font-size: 50px;}
+    .staking-banner-title {font-size: 18px;}
+    .staking-mobImage img {width: 100%; max-width: 280px;}
+    .stakingNow-btn a {font-size: 14px; padding: 8px 20px;}
+
+    .coins-dashboard-section {padding: 20px 0px 40px;}
+    .coins-dashboard-section:before {height: 50%;}
+    .coins-rate {font-size: 70px; line-height: 70px;}
+    .conis-left {font-size: 14px;}
+    .conis-right {font-size: 14px;}
+}
+@media (max-width: 991px) {
+    .topbar-section {display: none;}
+    .topbar-socialicon-box li a {padding: 15px 5px;}
+    .topbar-nav ul li {padding-right: 5px;}
+    .topbar-nav ul li a {font-size: 12px; padding: 17px 5px;}
+
+    header {position: fixed; width: 100%; background: #ffffff; left: 0; box-shadow: 0 0 15px rgba(0,0,0,.3); z-index: 11;}
+    .logo {width: 150px; padding: 5px 0px;}
+    .header-btnwrapper {width: 160px;}
+    .header-btnwrapper a {padding: 4px 0px; font-size: 12px;}
+    header nav {width: calc(100% - 160px);}
+    a.showMobMenu {display: block;}
+    .menu {position: fixed; left: -100%; top: 56px; width: 250px; height: calc(100vh - 56px); padding-top: 10px; overflow-y: auto; background: #f9f9f9; z-index: 11; transition: all 0.3s;}
+    .menu.open-menu {left: 0}
+    .menu li {display: block; margin: 5px 0px; padding: 0px;}
+    .menu li a {padding: 10px; border-top: 1px solid #e5e5e5;}
+    .menu > li:first-child a {border-top: 0px;}
+    .drop-icon {top: 2px; right: 0px; width: 30px; text-align: center; transition: all 0.3s;}
+    .active-2 .drop-icon {transform: rotate(180deg);}
+    .subNav {display: none; position: relative; width: 100%; left: 0; top: 0; padding: 0px; z-index: 99; background: transparent; border: #e5e5e5 solid 0px;}
+    .subNav:before,
+    .subNav:after {content: none !important;}
+    .subNav li a {padding-left: 20px; font-size: 12px; border-top: 1px solid #e5e5e5 !important;}
+
+    .midsection {padding-top: 55px;}
+
+    .home-banner-wrapper {padding: 35px 0px;}
+    .home-banner-inner {max-width: 550px; padding: 15px 2px;}
+    .homebanner-HD {font-size: 24px;}
+    .homebanner-cont {font-size: 12px; line-height: 22px; padding: 20px 0px 25px;}
+    .homebanner-btn ul li a {font-size: 12px;}
+
+    .revolution-slider {margin-top: 35px;}
+    .revolution-slider .carousel-control-next, 
+    .revolution-slider .carousel-control-prev {width: 35px; height: 35px; border: 3px solid #ffffff;}
+    .section-HD {font-size: 24px; line-height: 34px; margin-bottom: 15px;}
+    .custom-btn {font-size: 12px;}
+    .section-cont {font-size: 12px; line-height: 22px;}
+    .section-cont br {display: none;}
+    .section-title {font-size: 13px;}
+
+    .what-ad-HD {font-size: 21px; line-height: 28px; margin-bottom: 10px;}
+    .what-ad-cont {font-size: 12px; padding-bottom: 35px;}
+    .aboutus-contBox {font-size: 12px;}
+    .aboutus-subtitle {font-size: 14px;}
+    .aboutus-contBox p {margin-bottom: 15px;}
+    .knowmore-btn {margin-top: 15px;}   
+    .tradezyEcommerce-contBox {font-size: 12px; line-height: 24px; padding: 25px 25px; max-width: 400px;}
+    .mediaProgram-section .card-title {font-size: 18px;}
+    .mediaProgram-section .card-subtitle {font-size: 13px;}
+    .mediaProgram-section .card-text {font-size: 12px; line-height: 22px; height: 88px; overflow: hidden;}
+    .chart-HD {font-size: 21px;}
+    .unsoldTokens-txt {font-size: 12px; line-height: 22px;}
+
+    .tm-info h4 {font-size: 18px;} 
+    .tm-info {font-size: 12px;}
+    .tileline-yearlist .timeline-box {padding-top: 15px;}
+    .timeline-year {font-size: 18px;}
+    .timeline-quarter-box h3 {font-size: 12px;}
+    .timeline-quarter-box ul li {font-size: 11px; margin-bottom: 5px; padding-left: 10px;}
+    .timeline-quarter-box {font-size: 11px; margin-top: 5px;}
+
+    .mediapartner-list {display: block;}
+    .mediapartner-list li {max-width: 25%;}
+    .mediapartner-list li img {width: 100%;}
+    .partner-list {display: flex;}
+    .partner-list li {width: 33.333%;}
+
+    .footer-socialBox {justify-content: flex-start;}
+    .footer-box.footer-logoBox {-ms-flex: 0 0 100%; flex: 0 0 100%; max-width: 100%;}
+    .footer-box,
+    .footer-box.footer-socialBox {-ms-flex: 0 0 24%; flex: 0 0 24%; max-width: 24%;}
+    .footer-box.footer-addressBox{-ms-flex: 0 0 28%; flex: 0 0 28%; max-width: 28%;} 
+
+    /* Inner page style */
+    .inner-topBanner .page-HD {font-size: 35px;}
+    .content-box {font-size: 12px; line-height: 22px;}
+
+    .feature-section .feature-list li {font-size: 12px; line-height: 20px; margin-bottom: 30px;}
+    .feature-section .feature-list li:last-child {margin-bottom: 0px;}
+    .featureLeft-list .feature-icon {margin-left: auto;}
+    .feature-icon {max-width: 40px;}
+    .feature-section .feature-list li h4 {font-size: 16px;}
+
+    .login-midsection {min-height: calc(100vh - 94.3px);}
+
+    .staking-banner-HD {font-size: 25px;}
+    .staking-banner-title {font-size: 15px;}
+    .staking-bannerCont {font-size: 13px; line-height: 23px;}
+    .stakingNow-btn a {font-size: 12px; padding: 8px 10px;}
+    .staking-mobImage img {max-width: 100%; margin-top: 30px;}
+}
+@media (max-width: 767px) { 
+
+	.tradezyEcommerce-contBox .tradezy-bg-img{ background-size: 95%; padding:0px;}
+    .what-ad-section.tac:before {top: -120px; height: 120px;}
+    .ptb-100 {padding-top: 15px; padding-bottom: 35px;}
+    .section-HD {font-size: 21px; line-height: 30px;}
+    .what-ad-cont br {display: none;}
+    .aboutus-section {padding-top: 60px;}
+    .tradezyEcommerce-contBox {position: relative; order: 2; max-width: calc(100% - 30px); margin: auto;}
+    .aboutus-contBox {margin-top: 25px;}
+
+    .aboutusImage-box,
+    .aboutus-rightBox {width: 100%;}
+    .tradedoTradion-section .aboutusImage-box {order: 0;}
+    .aboutusImage-box:after {top: -10px;}
+    .b2b-platform-section .aboutusImage-box:after {left: -10px;}
+    .mediaProgram-section .box-card {margin-bottom: 25px;}
+    .advertising-section {padding: 35px 0px;}
+    .advertising-cont h2 {margin-bottom: 10px !important;}
+
+    /* Time line section */
+    .timeline-inner {margin-top: 25px; padding-left: 60px;}
+    .timeline-inner .tileline-yearlist:before {height: 100%; width: 15px; top: 0; bottom: 0;}
+    .tileline-yearlist .timeline-box:before {top: 0px; left: -5px;}
+    .tileline-yearlist {display: block;}
+    .tileline-yearlist .timeline-box {display: block; width: 100%; padding-top: 0px; margin-bottom: 25px;}
+    .timeline-quarter-wrappers .timeline-quarter-box {-ms-flex: 0 0 100%; flex: 0 0 100%; max-width: 100%;}
+    .timeline-year {top: -12px; left: -60px;}
+    .timeline-quarter-box {position: relative; padding-left: 135px; margin-bottom: 20px; min-height: 70px; }
+    .tmq-image {max-width: 70px; margin-bottom: 0px; position: absolute; width: 70px; height: 70px; left: 35px; top: 0; border: 2px solid #39c; border-radius: 50%; padding: 10px; }
+    .timeline-box-40 {width: 100%;}
+
+    .footer-box,
+    .footer-box.footer-socialBox,
+    .footer-box.footer-addressBox {-ms-flex: 0 0 50%; flex: 0 0 50%; max-width: 50%;}
+
+    /* Inner page style */
+    .inner-topBanner .page-HD {font-size: 24px;}
+    .lightblue-border:after {right: -10px; top: -10px;}
+    .rgt-lightblue-border:after {left: -10px; top: -10px;}
+    .featureMobile-imageBox {display: block !important;}
+    .feature-section .feature-list li {min-height: 163px;}
+
+    .login-midWrapper:before,
+    .login-midWrapper:after {content: none;}
+    .login-midWrapper {background: #f9f9fb;}
+
+    .inner-topBanner img {min-height: 150px;}
+    .topBanner-contBox .content-box br {display: none;}
+
+    .news-pagination .page-link {min-width: auto; font-size: 13px;}
+    .coins-dashboard-section {padding: 20px 0px 20px;}
+    .coins-rate {font-size: 50px; line-height: 50px;}
+    .conis-left {font-size: 12px;}
+    .conis-right {font-size: 12px;}
+    .rewardBonus-in {max-width: 120px;}
+    .rewardBonus-val {font-size: 30px;}
+    .rewardBonus-HD {font-size: 15px;}
+    .rewardBonus-val {font-size: 21px;}
+
+    .faq-section .card-header button.btn {font-size: 14px; padding: 10px 50px 10px 10px;}
+    .faq-section .card-header button.btn:after {width: 30px; height: 30px; background-size: 25px;}
+
+}
+@media (max-width: 575px) {
+    .what-ad-section.tac:before {top: -70px; height: 70px;}
+    .revolution-slider .carousel-control-prev {left: -15px;}
+    .revolution-slider .carousel-control-next {right: -15px;}
+    .what-ad-cont {padding: 20px 0px;}
+    .homebanner-btn ul li {padding-right: 3px; padding-left: 0px;}
+    .homebanner-btn ul li:last-child {padding-right: 0px;}
+    .homebanner-btn ul li a {padding: 6px 8px;}
+    .featureLeft-list.tar {text-align: left !important;}
+    .feature-section .feature-list li {min-height: auto; margin-bottom: 20px;}
+    .featureLeft-list .feature-icon {margin-left: 0px;}
+
+    .newsList-wrappers .card-title {min-height: auto;}
+    .coins-rate {font-size: 40px; line-height: 40px;}
+    .conis-left {font-size: 10px;}
+    .conis-right {font-size: 10px;}
+    .rewardBonus-section .rewardBonus-HD {font-size: 12px; margin-top: 5px !important;}
+}
+
+@media (min-width: 992px) {
+    .menu li:hover .subNav {display: block;}
+}
+@media (min-width: 1440px) {
+    .container {max-width: 1380px !important;}
+}
+

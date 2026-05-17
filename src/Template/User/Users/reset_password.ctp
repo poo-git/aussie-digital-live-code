@@ -1,0 +1,325 @@
+<!-- ======= Header ======= -->
+  <!-- End Header -->
+
+  <!DOCTYPE html>
+  <html lang="en">
+      <head>
+            
+          <title>Aussie Digital</title>
+      <link rel="icon" href="/images/favicon.ico" type="image/ico" />
+          <link rel="canonical" href="https://aussiedigital.io"/>
+          <link rel="shortcut icon" href="" type="image/x-icon">
+          <meta charset="utf-8">
+          <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  
+          <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  
+          <!--<noscript id="deferred-styles">-->
+         
+          <!-- <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" />
+       <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
+       <link rel="stylesheet" type="text/css" href="css/style_new.css" />
+          <link rel="stylesheet" type="text/css" href="css/responsive.css" />
+          <link rel="stylesheet" href="css/bootstrap-icons/bootstrap-icons.css"> -->
+
+          <?php
+           echo $this->Html->css([ 
+            '/webfont/css/bootstrap.min.css',
+            '/css/site/stylesheet.css',
+            '/css/site/style_new.css',
+            '/webfont/css/responsive.css',
+            '/css/bootstrap-icons/bootstrap-icons.css',
+           ]);
+      ?>
+
+      <?php
+           // echo $this->Html->script([ 
+           //  '/webfont/js/bootstrap.min.js',
+           //  '/webfont/js/jquery.min.js',
+           //  '/webfont/js/popper.min.js',
+           // ]);
+      ?>
+          
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-120546568-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-120546568-1');
+  </script>
+  
+      </head>
+  <body>
+        
+  <!--Start Header -->
+  <header id="navbar" class="fixed-top">
+    <div class="container-fluid d-flex align-items-center clearfix">
+      <div class="logo">
+        <a href="#" ><img src="/images/aussie-logo.png" alt=""></a>
+      </div>
+      <nav>
+        <ul class="menu itemCenter">
+          <li class="dropdownWrap drop-click dropdownClickCaretICO active drop-men">
+          <a href="javascript:void(0)" class="dropdownClick">Program</a><span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+            <ul class="subNav">
+              <li><a href="/staking">Staking</a></li>
+              <li><a href="/vesting-distribution">Vesting</a></li>
+              <li><a href="reward-program">Rewards</a></li>
+              <li><a href="#">Burning</a></li>
+              <li><a href="/user/register">Affiliate</a></li>
+            </ul>
+          </li>
+          <li><a href="/news" class="">News</a></li>
+          <li><a href="/staking" class="">App</a></li>
+          <li class="dropdownWrap drop-click dropdownClickCaretICO active drop-men">
+          <a href="javascript:void(0)" class="dropdownClick">Ecosystem</a> <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+            <ul class="subNav">
+              <li><a href="https://chatezy.io">Chatezy</a></li>
+              <li><a href="https://tradezy.io">Tradezy</a></li>
+              <li><a href="https://tradedo.io">Tradedo</a></li>
+            </ul>
+          </li>
+          <li class="dropdownWrap drop-click dropdownClickCaretICO active drop-men">
+          <a href="javascript:void(0)" class="dropdownClick">Resources</a> <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+          <ul class="subNav">
+            <li><a href="/about-us">About Us</a></li>
+            <li><a href="/our-story">Our Story</a></li>
+            <li><a href="/news">News</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+          </li>
+        </ul>
+        <div class="header-btnwrapper">
+        <ul class="loginLinks clearfix">
+          <li><a href="/user/login" class="transition login-btn header-loginbtn">Login</a>
+          </li>
+          <li><a href="/user/register" class="transition signup-btn header-loginbtn">Register</a></li>
+        </ul>
+        </div>
+       
+        <div class="hamburger showMobMenu" onclick="myFunction(this)">
+          <div class="bar1"></div>
+          <div class="bar2"></div>
+          <div class="bar3"></div>
+        </div>
+      </nav>
+    </div>
+  </header><!--Start Header -->
+    
+    
+    
+  <script>
+  function myFunction(x) {
+    x.classList.toggle("chang");
+  }
+  </script>
+    
+  <script>
+  window.onscroll = function() {myFunction()};
+  
+  var navbar = document.getElementById("navbar");
+  var sticky = navbar.offsetTop;
+  
+  function myFunction() {
+    if (window.pageYOffset >= sticky) {
+      navbar.classList.add("sticky")
+    //alert('ok');
+    } else {
+      navbar.classList.remove("sticky");
+    }
+  }
+  </script>
+  
+   
+    <!-- ======= Hero Section ======= -->
+  <div class="loginPage bg_image">
+  <section class="slider">
+     <div class="social-links topSocialLinks text-center text-md-end pt-3 pt-md-0">
+     <a href="#" class="facebook"><img src="/images/fa.png"></a>
+     <a href="#" class="twitter"><img src="/images/tw.png"></a>
+     <a href="#" class="instagram"><img src="/images/aro.png"></a>
+     <a href="#" class="google-plus"><img src="/images/in.png"></a>
+     <a href="#" class="linkedin"><img src="/images/new-instagram.png"></a>
+     <a href="#" class="linkedin"><img src="/images/youtube.png"></a>
+     <a href="#" class="linkedin"><img src="/images/reddit.png"></a>
+     <a href="#" class="linkedin"><img src="/images/steemit.png"></a>
+     </div>
+   
+     <div class="login_form">
+     <div class="logind pr-md-5">
+    <h2 class="tal">Reset Password</h2>
+    <?php echo $this->Flash->render() ?>
+      <?php echo $this->Form->create('reset_password', ['url' => ['action' => 'reset_password'], "id" => "reset_password"]); ?>
+      <?php
+      echo $this->Form->control('token', ["type" => "hidden", "value"=> $token]);
+      ?>
+  <div class="form-group">
+  <?php echo $this->Form->control('new_password', ["type" => "password", "class" => "form-control input-field", "label" => false, "Placeholder" => "New Password", "id" => "new_password"]); ?>
+  </div>
+  <div class="form-group">
+    <?php echo $this->Form->control('confirm_password', ["type" => "password", "class" => "form-control", "label" => false, "Placeholder" => "Confirm Password", "id" => "confirm_password"]); ?>
+  </div>
+ 
+  
+  <div class="form-group pt-3 mb-3">
+   <?php if($user_exist_on_tradedo) { ?>
+      <input type="checkbox" id="change" name="change" value="1" checked>
+      <label for="change"> Reset this same password on tradedo</label><br>
+    <?php } ?>
+      <button type="submit" class="btn btn-primary submit-btn btnhover-effect-2">Reset</button>
+  </div>
+  
+  </form>
+  </div>
+     </div>
+  </section>
+  </div>
+  <!-- End Hero -->
+  
+          
+  
+  
+  
+    <!-- ======= Footer ======= -->
+    <footer id="footer">
+      <div class="footer-top">
+        <div class="container-fluid">
+          <div class="row">
+  
+            <div class="col-lg-3 col-md-6 footer-contact">
+              <h3><img src="/images/aussie-logo.png" class="img-fluid flogo" alt=""></h3>
+        <ul class="addlist">
+        <li><img src="/images/msg.png" alt=""> <a href="mailto:hello@aussiedigital.io">hello@aussiedigital.io</a></li>
+        <li><img src="/images/f-map.png" alt=""> Aussie Digital LLC, New Horizon Bulding<br/> <span>Groung Floor, 3.5 Miles Philip S.W Goldson</span> <br/>
+             <span>Highway, Belize City, Belize</span></li>
+        <li><img src="/images/f-map.png" alt=""> Aussie Digital PTY LTD Australia</li>
+        </ul>
+          
+            </div>
+  
+            <div class="col-lg-2 col-md-6 col-6 footer-links">
+              <h4>Program</h4>
+              <ul>
+                <li><i class="bx bx-chevron-right"></i> <a href="#">Staking</a></li>
+                <li><i class="bx bx-chevron-right"></i> <a href="#">Vesting</a></li>
+                <li><i class="bx bx-chevron-right"></i> <a href="#">Rewards</a></li>
+                <li><i class="bx bx-chevron-right"></i> <a href="#">Refferal</a></li>
+                <li><i class="bx bx-chevron-right"></i> <a href="#">Affiliate</a></li>
+              </ul>
+            </div>
+          
+           <div class="col-lg-2 col-md-6 col-6 footer-links">
+              <h4>Ecosystem</h4>
+              <ul>
+                <li><i class="bx bx-chevron-right"></i> <a href="#">Chatezy</a></li>
+                <li><i class="bx bx-chevron-right"></i> <a href="#">Tradezy</a></li>
+                <li><i class="bx bx-chevron-right"></i> <a href="#">Tradedo</a></li>
+              </ul>
+            </div>
+          
+            <div class="col-lg-2 col-md-6 col-6 footer-links">
+              <h4>Resources</h4>
+              <ul>
+                <li><i class="bx bx-chevron-right"></i> <a href="#">About Us</a></li>
+                <li><i class="bx bx-chevron-right"></i> <a href="#">Our Story</a></li>
+                <li><i class="bx bx-chevron-right"></i> <a href="#">News</a></li>
+                <li><i class="bx bx-chevron-right"></i> <a href="#">Careers</a></li>
+                <li><i class="bx bx-chevron-right"></i> <a href="#">Community</a></li>
+              </ul>
+            </div>
+  
+            <div class="col-lg-3 col-md-6 footer-newsletter">
+              <h4>Subscribe</h4>
+             
+              <form action="" method="post">
+                <input type="email" name="email"><input type="submit" value="Subscribe">
+              </form>
+            <p>Subscribe to our newsletter to receive relivent infromation on the Aussie Digital LLC.</p>
+            </div>
+  
+          </div>
+        </div>
+      </div>
+  
+  <div class="footer-bottom">
+      <div class="container-fluid py-3">
+    <div class="row">
+    <div class="col-md-3">
+        <div class="copyright_pt">
+        <div class="copyright">
+          2024 aussiedigital.io All Rights Reserved
+        </div>
+        </div>
+        </div>
+          <div class="col-md-9">
+        <div class="social-links footer_social">
+        <a href="#" class="facebook"><img src="/images/fa.png"></a>
+        <a href="#" class="twitter"><img src="/images/tw.png"></a>
+        <a href="#" class="instagram"><img src="/images/aro.png"></a>
+        <a href="#" class="google-plus"><img src="/images/in.png"></a>
+        <a href="#" class="linkedin"><img src="/images/new-instagram.png"></a>
+        <a href="#" class="linkedin"><img src="/images/youtube.png"></a>
+        <a href="#" class="linkedin"><img src="/images/reddit.png"></a>
+        <a href="#" class="linkedin"><img src="/images/steemit.png"></a>
+        </div>
+      </div>
+      </div>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+  
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center">
+    <i class="bi bi-arrow-up-short"></i>
+    </a>
+  
+  
+  
+  
+  
+      <script src="/js/site/jquery.min.js"></script>
+      <script src="/js/site/popper.min.js"></script>
+      <script src="/js/site/bootstrap.min.js"></script>
+     
+
+      <script src='https://www.google.com/recaptcha/api.js'></script>
+      <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.17.0/jquery.validate.min.js'></script>
+      <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.17.0/additional-methods.min.js'></script>
+
+
+
+     <script type="text/javascript">
+         
+        $(function () {
+                $('input').iCheck({
+                    checkboxClass: 'icheckbox_square-blue',
+                    radioClass: 'iradio_square-blue',
+                    increaseArea: '20%' /* optional */
+                });
+            });
+
+            $(document).ready(function () {
+                $("#reset_password").validate({
+                    rules: {
+                        new_password: {
+                            required: true,
+                        },
+                        confirm_password: {
+                            required: true,
+                            equalTo: "#new_password"
+                        },
+                    }
+                });
+            });
+         
+     </script>
+
+
+      
+
+  
+  </body>
+  
+  </html>
+  

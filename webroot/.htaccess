@@ -1,0 +1,37 @@
+<IfModule mod_rewrite.c>
+
+
+	#allows a single uri through the .htaccess password protection
+#	SetEnvIf Request_URI "https://aussiedigital.io/user/ipn_coinpaymnets$" allow
+
+	#SetEnvIf Request_URI /user/ipn_coinpaymnets auth=1
+        #AuthUserFile  /var/www/html/webroot/.htpasswd
+	#AuthType Basic
+        #AuthName "Super Secret Site"
+        #Require valid-user
+	
+	RewriteEngine On
+	RewriteCond %{REQUEST_FILENAME} !-f
+	RewriteRule ^ index.php [L]
+
+ # SSL redirect
+#    RewriteCond %{HTTPS} off
+ #   RewriteRule ^ https://%{HTTP_HOST} [L,R=301]
+ 
+# WWW redirect
+  #  RewriteCond %{HTTP_HOST} !^www\.
+   # RewriteRule .* https://www.%{HTTP_HOST} [L,R=301]
+
+</IfModule>
+#<IfModule mod_headers.c>
+    # WEEK
+ #   <FilesMatch "\.(jpg|jpeg|png|gif|swf)$">
+  #      Header set Cache-Control "max-age=604800, public"
+   # </FilesMatch>
+
+    # WEEK
+#    <FilesMatch "\.(js|css|swf)$">
+#        Header set Cache-Control "max-age=604800"
+#    </FilesMatch>
+
+#</IfModule>

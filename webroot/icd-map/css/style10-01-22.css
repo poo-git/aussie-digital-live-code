@@ -1,0 +1,223 @@
+.navbar-inverse .navbar-nav>li>a:focus, .navbar-inverse .navbar-nav>li>a{
+    color: #000000;
+    font-weight: 400;
+    background-color: #efedfb;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 14px;margin-left:20px;
+	box-shadow: 1px 2px 1px #ccc;
+	}
+.MapMnu ul a.active{ background-color: #01781e;color: #fff; border-radius: 3px;padding-right: 10px;}
+.MapMnu ul a:hover{background-color:#01781e;color:#fff;border-radius:3px;}
+.BopalMap img{width:100%;height:100%;}
+.navbar-inverse .navbar-nav>li>a:hover{	color: #fff; font-weight: 400; background-color: #01781e;box-shadow: 1px 2px 1px #01400f;}
+
+.navbar-inverse {
+    background-color: #179534;
+}
+
+.navbar {
+    margin-bottom: 0px;
+    border: 0px solid transparent;
+	box-shadow: 0 0 6px rgb(0 0 0 / 30%);
+}
+
+
+.navbar-inverse .navbar-brand{color:#fff;font-weight: 700;}	
+.navbar-inverse .navbar-brand:hover, .navbar-inverse .navbar-brand:active { color: #fff;}
+.MapMnu ul{list-style:none;padding-left:0px; padding-top:10px;margin-bottom: 0px;overflow-y: scroll;height: 92vh;}
+.MapMnu ul p{margin-bottom:0px; font-weight:bold; font-size:16px;line-height:20px;}
+.MapMnu ul a{font-size: 13px;line-height:16px;display: block;text-decoration: none;color:#ffffff;margin-left:10px;padding: 10px 0px 10px 10px;border-bottom: 1px solid #ccc;}
+
+.MapMnu{box-shadow: 0 0 6px rgb(0 0 0 / 30%);}
+.MapMnu ul li{ margin-right: 8px; }
+.search{padding:22px 10px;}
+.LeftMenu .search{background-image: url("../img/se.jpg");
+  background-repeat: no-repeat;     
+  background-size: cover;
+  background-position: 0px -88px;
+  position: relative;
+ }
+.LeftMenu .search span{
+	position: absolute;
+    right: 20px;
+    top: 32px;
+	}
+	
+ .MapMnu ul a:nthchild(1){}
+ .map-section .col-md-9, .map-section .col-md-3{padding:0px;}
+ .BopalMap{height:100%;}
+ 
+.BopalMap iframe{border:0px;}
+ .sidenav {
+  height: auto;
+  width: 100%;
+  position: static;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  background-color: #179534;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 0px;
+}
+.closebtn, .openBtn{display:none;}
+.mapcls p{display:none;}
+.MapMnu ul::-webkit-scrollbar {width: 5px;}
+/* Track */
+.MapMnu ul::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px grey; 
+  border-radius: 7px;
+} 
+/* Handle */
+.MapMnu ul::-webkit-scrollbar-thumb {
+  background: #222222; 
+  border-radius: 7px;
+}
+/* Handle on hover */
+.MapMnu ul::-webkit-scrollbar-thumb:hover {
+  background: #ccc; 
+}
+.mobclu{display:none;}
+ 
+     /* Navbar min-width css */
+
+@media only screen and (min-width: 768px) {
+    .navbar-nav {
+        float: right;
+        margin: 12px 0px 12px 0px;
+    }
+	
+}
+
+
+/* Navbar min-width css */
+
+@media (max-width: 768px) {
+    .navbar-inverse .navbar-nav .open .dropdown-menu>li>a {
+        color: white;
+    }
+	
+	.navbar-inverse .navbar-toggle:focus, .navbar-inverse .navbar-toggle:hover {
+    background-color: #d21d4800;
+	}
+
+	.navbar-inverse .navbar-toggle {
+    border-color: #d21d48;
+	}
+
+.navbar-inverse .navbar-nav>li>a { background-color: #efedfb00;}
+.map-section{margin-top: 50px;}
+
+	.navbar-inverse .navbar-toggle .icon-bar { background-color: #c7244a;}
+	.navbar-inverse .navbar-toggle { border-color: #c7244a;}
+	.navbar-inverse .navbar-toggle .icon-bar { background-color:#d70d0d !important;}
+
+
+
+
+
+}
+
+@media (min-width:992) and (max-width: 1024px) {
+	.navbar-inverse .navbar-nav>li>a:focus, .navbar-inverse .navbar-nav>li>a { padding: 4px 8px;margin-left: 8px;}
+}
+
+
+@media (max-width: 992px) {
+	.mobclu{color: #fff;
+    font-weight: bold;
+    display: inline-block;
+    position: absolute;
+    top: 0px;
+    z-index: 9;
+    padding: 12px 15px;
+    font-size: 18px;
+	display:block;
+}
+.mapcls {position:relative;}	
+.mapcls p{
+	display: block;
+    position: absolute;
+    top: 20px;
+    left: 10px;
+    z-index: 999;
+    background-color: #1c1c1cb8;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 6px;
+	}	
+
+.closebtn, .openBtn{display:block;}
+.openBtn{font-size: 30px; cursor: pointer; float: right; padding: 5px 15px;color: #fff;}
+	
+.sidenav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  background-color: #179534;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 40px;
+}
+
+.sidenav a {
+  padding: 0px 0px 0px 0px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+}
+
+.sidenav a:hover {color: #fff;}
+.MapMnu ul p { font-size: 14px;line-height: 12px;}
+.sidenav .closebtn {
+     position: absolute;
+    top: -10px;
+    right: 19px;
+    font-size: 48px;
+    margin-left: 0px;
+    left: 0px;
+    background-color: #179534;
+    height: 55px;
+    width: 100%;
+    padding-left: 10px;
+    color: #fff;
+	text-align: right;
+    padding-right: 15px;
+	border-bottom: 1px solid #fff;
+}
+.MapMnu ul a { margin-right: 10px;}
+.MapMnu ul a {font-size: 12px;}
+
+}
+
+@media(max-width:768px){
+	.MapMnu ul li span{display:none}
+	.navbar-inverse .navbar-toggle { display: none;}
+}
+
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}
+/* for mobile user's start here */
+
+@media only screen and (min-width: 200px) and (max-width: 750px) {
+    .modal-login {
+        width: 85%;
+    }
+    nav.navbar.navbar-inverse.nav_bar {
+        position: fixed;
+        top: 0px;
+		z-index: 9999;
+		width: 100%;
+    }
+
+	
+}
+    /* end here */

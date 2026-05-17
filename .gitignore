@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+.cache/
+logs/
+tmp/
+vendor/
+*.zip
+*.rar
+*.mp4
+*.psd
+*.sql
+*.swp
+*.tar.gz
+.bash_history
+.viminfo
+

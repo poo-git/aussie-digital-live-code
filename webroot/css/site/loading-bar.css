@@ -1,0 +1,69 @@
+.ldBar {
+  position: relative;
+width:70% !important;
+height:25px !important;
+}
+.ldBar-label {display:none;}
+.ldBar.label-center > .ldBar-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  text-shadow: 0 0 3px #fff;
+}
+.ldBar-label:after {
+  content: "%";
+  display: inline;
+}
+.ldBar.no-percent .ldBar-label:after {
+  content: "";
+}
+.tokenvalue {
+  float:left;
+  font-size:25px;
+  font-weight:600;
+  width:40px;
+  display:block;
+}
+.grap {
+      margin-top: 10px;
+    border-bottom: 1px solid #ccc;
+    height: 100px;
+    width: 100%;
+}
+.graph
+{
+    margin-top: 10px;
+    border-bottom: 1px solid #ccc;
+    height: 130px;
+    width: 100%;
+}
+.tokesold {
+  font-size:30px;
+  font-weight:600;
+  text-align:center;
+}
+.scap{
+  text-align:center;
+  font-size:16px;
+  margin-top:7px;
+  line-height:1.5;
+}
+.bbtn {
+
+      text-align: center;
+    font-size: 14px;
+    background: #02b4ef;
+    width: 25%;
+    font-weight: 600;
+    padding: 10px;
+    border-radius: 20px;
+    margin:0 auto;
+}
+.subhead {text-align:center; font-size:15px; font-weight:600; text-transform:uppercase; color:#02b4ef; margin-bottom:5px;margin-top:5px;}
+#myItem1
+{
+    display:block;
+    float:left;
+}

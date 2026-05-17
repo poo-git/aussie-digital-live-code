@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css?family=Roboto:300,400,500,700');
+*{margin:0; padding:0; outline:0; box-sizing:border-box; -moz-box-sizing:border-box; -webkit-box-sizing:border-box; -ms-box-sizing:border-box; -o-box-sizing:border-box;}
+body{margin:0; padding:0; font-family: 'Roboto', sans-serif; font-size:13px; line-height:normal; color:#3a3a3a; background:#FFFFFF; overflow-x:hidden;}
+html,body{ height:100%;}
+p{ display:block; padding-bottom:15px; margin:0;}
+a, button {outline:none; text-decoration:none; color:#333; transition:all 0.5s ease; -moz-transition:all 0.5s ease; -webkit-transition:all 0.5s ease; -o-transition:all 0.5s ease; -ms-transition:all 0.5s ease;}
+input,  select, textarea {font-size:14px; color:#3a3a3a; transition:all 0.5s ease; vertical-align:middle; font-family: 'Roboto', sans-serif; outline:none;}
+.transition{transition:all 0.5s ease; -moz-transition:all 0.5s ease; -webkit-transition:all 0.5s ease; -o-transition:all 0.5s ease; -ms-transition:all 0.5s ease;}
+.appearance, select, textarea{ appearance:none; -webkit-appearance:none; -moz-appearance:none; -o-appearance:none; -ms-appearance:none;}
+form {margin:0 !important;}
+.clr {clear:both !important;}
+.fl {float:left !important;}
+.fr {float:right !important;}
+.tlr{ text-align:right !important;}
+.vAlign {vertical-align:middle !important;}
+img {border:none; max-width:100%;max-height:100%;}
+h1, h2, h3, h4, h5, h6 {margin:0; padding:0; font-weight:normal;}
+p {margin:0; padding-bottom:20px;}
+p.last {padding-bottom:0;}
+ul {padding:0; margin:0; list-style:none;}
+.black{color:#000000 !important;}
+.clearfix:before, .clearfix:after {content:''; display:block; height:0; overflow:hidden;}
+.clearfix:after {clear:both;}
+.main-cont {width:100%;}
+.container{ max-width:1170px; margin:0 auto; padding:0 10px;}
+.img{ display:inline-block !important;}
+.over{ display:none !important;}
+a:hover .img{ display:none !important;}
+a:hover .over{ display:inline-block !important;}
+
+/*-------------Header-------------------*/
+.headerInn{ height:100px;}
+.header-Left{float: left; padding: 18px 0;}
+.header-Left a {line-height: 0; display: inline-block;}
+.header-Right {float: right; padding: 26px 0;}
+.header-Right a {display: inline-block; margin-left: 3px; line-height: 0; vertical-align: top;}
+.bannerBx {height: 570px; position:relative;}
+#particle-canvas {width: 100%; height: 570px;}
+#particle-canvas div {background:rgba(0, 110, 162, 1) !important;}
+.banner_left {width: calc(100% - 400px); float: left;}
+.bannerFrmBx {background:#113241; width: 350px; float: right; padding: 15px 23px; border-radius: 8px;}
+.banner_frmHd {font-size: 18px; text-transform:uppercase; color: #fff; padding-bottom:15px;}
+.bannerInn { position: absolute; left:0px; right:0px; top:0px; bottom:0px; padding:60px 0; z-index:100;}
+.frmBx {padding-bottom: 20px;}
+.signupInp {width: 100%; height: 50px; padding: 0 10px;	border: 0; border-radius: 5px;}
+.TxtareaInp {width: 100%; height: 85px; border-radius: 5px; border: 0; padding: 10px; resize: none;}
+.signupBtn {background: #ff9933; width: 100%; height: 52px; border: 0; border-radius: 5px; font-size: 18px; color: #fff; cursor: pointer;}
+.frmNote {text-align: center; font-size: 15px; color: #fff; padding-bottom: 10px;}
+.frmNote span {display: block; padding-bottom:3px;}
+.bannerHd {padding-bottom: 20px; color: #fff; text-align: center;}
+.bannerHd strong {display: block; font-size: 47px;}
+.bannerHd strong span {color: #ff9933;}
+.bannerHd > span {display: block; text-align: center; font-size: 24px; font-weight: 500; padding-top: 5px;}
+.bannerCont{text-align: center;}
+.bannerCont strong {background: #094e6f; display: inline-block; border: #63a6c6 solid 4px; line-height: 26px; padding: 15px 40px; font-size: 30px;
+	border-radius: 8px; color: #fff;}
+.bannerCont strong span {color: #ff9933;}
+.bannerCont p {text-align: left; padding-top: 20px; line-height: 24px; font-size: 16px; padding-bottom: 0; color: #fff;}
+.downarrow {width: 48px; left: 0; right: 0; display: inline-block; margin: 0 auto; height: 48px; position: absolute; bottom: -24px;	z-index: 101;}
+.midSecBx {padding: 40px 0; position:relative;}
+.mainHd {text-align: center; font-size: 32px; font-weight: 500; padding-bottom:40px;}
+.platformList li {float: left; width: 33.33%; text-align: center; padding: 0 20px 50px 20px;}
+.platformList li i {width: 210px; height: 210px; background: #259ad7; display: block; border-radius: 50%; position: relative; font-style: normal;
+	margin:0 auto 30px auto;}
+.platformList li i:after{border:#259ad7 solid 4px; content:''; position:absolute; right:-8px; left:-8px; top:-8px; bottom:-8px; border-radius:50%;}
+.platformList li i span {font-size: 30px; text-transform: uppercase; position: absolute; left: 0; right:0; top: 50%; display: block; line-height: 40px; color: #fff; text-align:center; font-weight:600;}
+
+.platformList li > span {display: block; font-size: 15px;line-height: 25px; color: #666;}
+.mediapartBg{ background:#259ad7; padding:40px 0; position:relative;}
+.wht{ color:#fff !important;}
+.mediapartList { text-align: center;}
+.mediapartList li {height: 85px; display: inline-block; padding: 0 20px; vertical-align: top;}
+.industryBg {padding: 40px 0;}
+.industryList {max-width: 900px; margin: 0 auto;}
+.industryList li{ float:left; width:25%; padding:8px 10px;}
+footer {background: #000; text-align: center; font-size: 17px; color: #fff; line-height: 30px; padding: 35px 0;	font-weight:500;}
+footer a{ color:#fff;}
+footer a:hover{ color:#ff9933;}
+.error{color:red}

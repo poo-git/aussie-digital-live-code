@@ -1,0 +1,257 @@
+<?php
+
+namespace App\Controller\User;
+
+use App\Controller\UserController;
+use Cake\Event\Event;
+use Cake\Mailer\Email;
+use Cake\Validation\Validation;
+use Cake\Core\Configure;
+use Cake\Filesystem\File;
+
+
+class IpnController extends UserController {
+
+    public function beforeFilter(Event $event) {
+        parent::beforeFilter($event);
+        $this->viewBuilder()->autoLayout(false);
+        $this->Auth->allow(['index', 'stripe']);
+    }
+
+    /**
+     * this function will receives the IPNs from the coinpayments and we need to update the status of the transactions once the user will send the required amount to the provided address
+     * @todo need to send the emails to the user for the different status of the IPNs...
+     * @return Void
+     */
+    public function index() {
+        $this->autoRender = false;
+        $this->loadModel('Transactions');
+        //write all the incoming data to the returndata.txt in the webroot folder 
+        $rawPostData = file_get_contents('php://input');
+        $updated_date = date("Y-m-d-H-i-s");
+       /* $file = new File(WWW_ROOT.'returndata123.txt', true);
+        $file->write($updated_date);
+        echo WWW_ROOT . "returndata123.txt";*/
+        try {
+            if (file_put_contents(WWW_ROOT . "ipn_returndata".$updated_date.".txt", json_encode($this->request->data) . $updated_date . "\n", FILE_APPEND))
+                echo "file write";
+        }catch (\Exception $exception){
+            dd($exception->getMessage());
+        }
+
+        $rawPostData = $this->request->data;
+        if (!empty($rawPostData)) {
+            if (isset($rawPostData["ipn_type"]) && $rawPostData["ipn_type"] == "api") {
+                //check the status of the IPN and update the status of the transaction according to the status of the funds received
+                if ($rawPostData["status"] == "100" || $rawPostData["status"] == "2") {
+                    //status 100 means funds have been received and we can update the user regarding the same
+                    $txn_id = $rawPostData['txn_id'];
+                    //fetch the transaction details with the txn_id
+                    $options['conditions'][] = ['Transactions.txn_id' => $txn_id];
+                    $transaction = $this->Transactions->find('all', $options)->contain(['Users'])->first();
+                    if ($transaction) {
+                        $transaction->set('status', 'confirmed'); //means trasaction is completed now users can claim for the tokens
+                        $transaction->set('status_text', $rawPostData['status_text']);
+                        $this->Transactions->save($transaction);
+
+                        //need to send email to the user notifying that we have received the funds and claim can be generated for the purchased tokens...
+
+                            $user_id = $this->Auth->user("id");
+                            $this->loadModel("Users");
+                            $users = $this->Users->get($user_id);
+                            $users->is_stake = 1;
+                            $this->Users->save($users);
+
+                                 $user_data = $this->Users->get($user_id);
+                             $is_stakes = $user_data['is_stake'];
+                             $this->set('is_stake', $is_stakes);
+
+                        $email = new Email('default');
+                        $email
+                                ->viewVars([
+                                    'transaction' => $transaction
+                                ])
+                                ->subject("Payment Received")
+                                ->template('funds_received_for_token_purchase')
+                                ->emailFormat('html')
+                                ->to($transaction->user->email)
+                                ->from(Configure::read('Emails.admin'));
+                        $email->send();
+                    }
+                } else if ($rawPostData["status"] == "-1") {
+                    //status -1 means that the transaction has been cancelled or timed out by the coinpayments
+                    $txn_id = $rawPostData['txn_id'];
+                    //fetch the transaction details with the txn_id
+                    $options['conditions'][] = ['Transactions.txn_id' => $txn_id];
+                    $transaction = $this->Transactions->find('all', $options)->first();
+                    if ($transaction) {
+                        $transaction->set('status', 'cancelled'); //means trasaction is cancelled
+                        $transaction->set('status_text', $rawPostData['status_text']);
+                        $this->Transactions->save($transaction);
+
+                        //need to send email to the user notifying that we have received the funds and claim can be generated for the purchased tokens...
+
+                        $email = new Email('default');
+                        $email
+                                ->viewVars([
+                                    'transaction' => $transaction
+                                ])
+                                ->subject("Transaction Cancelled / Timed Out ")
+                                ->template('transasction_cancelled_or_timed_out')
+                                ->emailFormat('html')
+                                ->to($transaction->user->email)
+                                ->from(Configure::read('Emails.admin'));
+                        $email->send();
+                    }
+                } else if ($rawPostData["status"] == "1") {
+                    //status 1 means that the transaction has been placed
+                    $txn_id = $rawPostData['txn_id'];
+                    //fetch the transaction details with the txn_id
+                    $options['conditions'][] = ['Transactions.txn_id' => $txn_id];
+                    $transaction = $this->Transactions->find('all', $options)->first();
+                    if ($transaction) {
+                        $transaction->set('status', 'pending'); //means trasaction is cancelled
+                        $transaction->set('status_text', $rawPostData['status_text']);
+                        $this->Transactions->save($transaction);
+                    }
+                }
+            }
+        }else{
+            $email = new Email('default');
+            $email
+                ->viewVars([
+                    'transaction' => 'failed'
+                ])
+                ->subject("Funds request failed : Claim Tokens now")
+                ->template('funds_received_for_token_purchase')
+                ->emailFormat('html')
+                ->to($transaction->user->email)
+                ->from(Configure::read('Emails.admin'));
+            $email->send();
+        }
+    }
+
+    public function stripe() {
+        if ($this->request->is('post')) {
+
+            $this->loadModel("Transactions");
+            $txn_id = $this->request->data['order_id'];
+            //fetch the transaction details with the txn_id
+            $options['conditions'][] = ['Transactions.id' => $txn_id];
+            $token = $this->request->data['stripeToken'];
+
+        //    \Stripe\Stripe::setApiKey('sk_test_IApZPJ0eJSuzohyQRKZlMgRq');
+            
+            \Stripe\Stripe::setApiKey('sk_live_FEK1my8HVvBL7Br72TbRZ1Dh');
+            
+            try {
+                $transaction = $this->Transactions->find('all', $options)->contain(['Users'])->first();
+
+
+                if ($transaction) {
+
+                    $charge = \Stripe\Charge::create(['amount' => $transaction->amount * 100, 'currency' => 'USD', 'source' => $token]);
+
+                    $chargeJson = $charge->jsonSerialize();
+                    if ($chargeJson['amount_refunded'] == 0 && empty($chargeJson['failure_code']) && $chargeJson['paid'] == 1 && $chargeJson['captured'] == 1) {
+                        $payment_status = $chargeJson['status'];
+                        $transaction->set('status', 'confirmed'); //means trasaction is completed now users can claim for the tokens
+                        $transaction->set('txn_id', $this->request->data['stripeToken']);
+                        $transaction->set('address', $this->request->data['stripeTokenType']);
+                        if ($payment_status == 'succeeded') {
+                            $transaction->set('status_text', Complete);
+                        }
+                        $transaction->stripe_status = $payment_status;
+
+                        $this->Transactions->save($transaction);
+
+
+                        //need to send email to the user notifying that we have received the funds and claim can be generated for the purchased tokens...
+                        $payment_status = 'succeeded';
+                        if ($payment_status == 'succeeded') {
+                            //user
+
+                            //Eligible for staking automatically
+                            $user_id = $this->Auth->user("id");
+                            $this->loadModel("Users");
+                            $users = $this->Users->get($user_id);
+                            $users->is_stake = 1;
+                            $this->Users->save($users);
+
+                            $user_data = $this->Users->get($user_id);
+                             $is_stakes = $user_data['is_stake'];
+                             $this->set('is_stake', $is_stakes);
+                            //end
+                        
+
+                            $email = new Email('default');
+                            $email
+                                ->viewVars([
+                                    'transaction' => $transaction
+                                ])
+                                ->subject("Fund Received")
+                                ->template('funds_received_for_token_purchase')
+                                ->emailFormat('html')
+                                ->to($transaction->user->email)
+                                ->from(Configure::read('Emails.admin'));
+                            $email->send();
+
+                            //developer
+                            $email = new Email('default');
+                            $email
+                                ->viewVars([
+                                    'transaction' => $transaction
+                                ])
+                                ->subject("Fund Received")
+                                ->template('funds_received_for_token_purchase')
+                                ->emailFormat('html')
+                                ->to('pushpa_gupta@seologistics.com')
+                                ->from(Configure::read('Emails.admin'));
+                            $email->send();
+
+                            //Admin
+                            $email = new Email('default');
+                            $email
+                                ->viewVars([
+                                    'status' => 'admin funds received',
+                                    'transaction' => $transaction
+                                ])
+                                ->subject("Fund Received")
+                                ->template('funds_received_for_token_purchase')
+                                ->emailFormat('html')
+                                ->to(Configure::read('Emails.admin'))
+                                ->from(Configure::read('Emails.admin'));
+                            $email->send();
+                        }
+                    }
+                }
+            }catch (\Exception $exception){
+                $message = $exception->getMessage();
+
+                $email = new Email('default');
+                            $email
+                                ->viewVars([
+                                    'transaction' => $transaction,
+                                    'message' => $message,
+                                    'status' => 'Failed'
+                                ])
+                                ->subject("Payment Failure")
+                                ->template('funds_received_for_token_purchase')
+                                ->emailFormat('html')
+                                ->to($transaction->user->email)
+                                ->from(Configure::read('Emails.admin'));
+                        $email->send();
+
+                //have to send mail
+                $this->Flash->error('Sorry Payment Failed');
+                return $this->redirect("/user/buy-tokens");
+            }
+        }
+
+
+        $this->Flash->success("Transaction complete successfully.");
+
+        $this->redirect("/user/buy-tokens");
+    }
+
+}

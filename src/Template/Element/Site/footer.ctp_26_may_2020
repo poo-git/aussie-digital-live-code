@@ -1,0 +1,1374 @@
+<!--<style>
+.capt{
+	background-color:grey;
+	width: 300px;
+	height:100px;
+
+}
+
+#mainCaptcha{
+	position: relative;
+	left : 60px;
+	top: 22px;
+
+}
+#mainCaptcha1{
+	position: relative;
+	left : 60px;
+	top: 22px;
+
+}
+
+#refresh{
+	position:relative;
+	left:230px;
+	width:90px;
+	height:30px;
+	/* bottom:45px; */
+	background-image: url(rpt.jpg);
+}
+
+#refresh1{
+	position:relative;
+	left:230px;
+	width:90px;
+	height:30px;
+	/* bottom:45px; */
+	background-image: url(rpt.jpg);
+}
+
+#txtInput, #Button{
+	position: relative;
+	/* left:40px; */
+	/* bottom: 40px; */
+}
+
+#txtInput1, #Button{
+	position: relative;
+	/* left:40px; */
+	/* bottom: 40px; */
+}
+
+</style>-->
+<!--Start Social -->
+<div class="socialCon paddTop60 paddBot60 ohCon">
+    <div class="container">
+        <div class="mainHd tac">SOCIAL</div>
+        <ul class="socialLink clearfix">
+            <li class="wow shake"><a target="_blank" href="https://t.me/AUDOfficialGroup" class="transition"><img src="/images/social_icon1.png" alt="" class="transition"></a></li>
+<!--            <li class="wow shake"><a target="_blank" href="https://medium.com/@Aussiedigital" class="transition"><img src="/images/social_icon2.png" alt="" class="transition"></a></li>-->
+            <li class="wow shake"><a target="_blank" href="https://bitcointalk.org/index.php?topic=4469503" class="transition"><img src="/images/social_icon3.png" alt="" class="transition"></a></li>
+            <li class="wow shake"><a target="_blank" href="https://www.youtube.com/channel/UCGoncZDbjH21YOi4i4YwroA" class="transition"><img src="/images/social_icon4.png" alt="" class="transition"></a></li>
+            <li class="wow shake"><a target="_blank" href="http://github.com/aussiedigitalio" class="transition"><img src="/images/social_icon5.png" alt="" class="transition"></a></li>
+            <li class="wow shake"><a target="_blank" href="https://twitter.com/aussie_digital" class="transition"><img src="/images/social_icon6.png" alt="" class="transition"></a></li>
+             <li class="wow shake"><a target="_blank" href="https://www.reddit.com/r/AUD_COIN/" class="transition"><img src="/images/social_icon7.png" alt="" class="transition"></a></li>
+            <li class="wow shake"><a target="_blank" href="https://www.facebook.com/aussiedigital/" class="transition"><img src="/images/social_icon8.png" alt="" class="transition"></a></li>
+            <li class="wow shake"><a target="_blank" href="https://www.instagram.com/aussiedigital.io/" class="transition"><img src="/images/social_icon_insta.png" alt="" class="transition"></a></li>
+
+        </ul>
+
+    </div>
+</div>
+<!--End Social -->
+<!--Start Footer -->
+<footer>
+    <div class="container clearfix">
+        <div class="left"><?php echo date('Y'); ?> aussiedigital.io All rights reserved</div>
+        <?php if(($this->request->getParam('action') == 'airdrop') || ($this->request->getParam('action') == 'airdropFaq') || ($this->request->getParam('action') == 'airdropTermCondition')){ ?>
+        <div class="right">
+            <a href="/airdrop-term-condition">Terms and Conditions</a> /
+            <a href="/airdrop-faq">FAQ's</a>
+        </div>
+        <?php }else{ ?>
+        <div class="right">
+            <a href="/privacy-policy">Privacy Policy</a> /
+            <a href="/terms-conditions">Terms and Conditions</a> /
+            <a href="/contact-us">Contact Us</a>
+        </div>
+        <?php } ?>
+        <a href="https://seal.beyondsecurity.com/vulnerability-scanner-verification/aussiedigital.io"><img src="https://seal.beyondsecurity.com/verification-images/aussiedigital.io/vulnerability-scanner-2.gif" alt="Vulnerability Scanner" border="0" /></a>
+
+    </div>
+</footer>
+<!--End Footer -->
+
+<!--<div class="query clearfix"><a><img src="/images/query.png" alt="" /></a></div>-->
+
+
+<!--start login popup -->
+<div class="black-bg clearfix" id="login-popup" style="display: none;">
+    <div class="display-table">
+        <div class="display-table-cells">
+            <div class="loginBox">
+                <div class="login-icon">
+                    <div class="display-table">
+                        <div class="display-table-cell">
+                            <img src="/images/login-icon.png" alt="" />
+                        </div>
+                    </div>
+                </div>
+                <div class="close-btn"><img src="/images/close-btn.png" alt="" /></div>
+                <div class="heads text-center">Sign In</div>
+                <span class="text-center">Enter Your Sign in Details Below:</span>
+                <div id="second_step_login" style="display: none;" class="login-forms">
+                    <?php echo $this->Form->create('second_step_login', ['url' => "user/users/login_second_step_verification", "id" => "secondStepLoginForm"]); ?>
+                    <div class="form-group clearfix">
+                        <div class="half mobile-half pull-left" style="width: 100%;">
+                            <div class="relative input-loader-box clearfix">
+                                <?php echo $this->Form->control('login_verification_code', ["class" => "form-control", "label" => false, "id" => "login_verification_code", "Placeholder" => "verification Code"]); ?>
+                            </div>
+                            <label id="second_step_error" class="error"></label>
+                        </div>
+                        <?php echo $this->Form->control("user_id", ["type" => "hidden", "id" => "user_id"]); ?>
+
+                    </div>
+                    <div class="form-group clearfix">
+                        <div class="submit-btn relative">
+                            <input type="submit" value="Verify" id="second_login_submit">
+                            <div class="loader"><img id="login_verify_loader" src="/images/loader.gif" alt="loder" style="display: none;"></div>
+                        </div>
+                    </div><!--Sign In with Market Place-->
+                    </form>
+                </div>
+                <div class="login-forms" id="user_login_form">
+                    <?php echo $this->Form->create('login', ['url' => 'user/login', "id" => "login-form"]); ?>
+                    <div class="form-group clearfix">
+                        <label>User Name*</label>
+                        <div class="relative input-loader-box clearfix">
+                            <?php echo $this->Form->control('username', ["class" => "form-control", "label" => false, "value" => isset($_COOKIE['username']) ? $_COOKIE['username'] : '', "Placeholder" => "Username"]); ?>
+                        </div>
+                    </div>
+                    <div class="form-group clearfix">
+                        <label>Password*</label>
+                        <?php echo $this->Form->control('password', ["type" => "password", "class" => "form-control", "label" => false, "value" => isset($_COOKIE['password']) ? $_COOKIE['password'] : '', "Placeholder" => "Password"]); ?>
+                    </div>
+
+                    <div class="form-group clearfix">
+                         <?= $this->Recaptcha->display(); ?>
+
+                       <!--<h2 type="text" id="mainCaptcha"></h2>
+                       <p><input type="button" id="refresh"  value = "REFRESH" onclick="Captcha();"/></p>
+                       <input type="text" id="txtInput" class="form-control" style="width:42%" autocomplete="off"/>
+-->
+<!--                       <span style="color:red" id="error-captcha"></span>-->
+                        <label class="error-message error" style="display: none"></label>
+                    </div>
+                    <div class="form-group clearfix">
+                        <div class="half pull-left">
+                            <div class="custom-checkbox">
+                                <label class="checkbox-container">Remember me
+                                    <input id="login_checkbox" type="checkbox" name="rememberMe" <?php echo isset($_COOKIE['username']) && isset($_COOKIE['password']) ? 'checked' : ''; ?>>
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="half pull-right">
+                            <a class="forget-pass forgot-btn">Forgot Password?</a>
+                        </div>
+                    </div>
+                    <div class="form-group clearfix">
+                        <div class="submit-btn relative">
+                            <input type="submit" id="user_login" value="Sign In">
+                            <div class="loader"><img id="login_loader" src="/images/loader.gif" alt="loader" style="display: none;"></div>
+                        </div>
+                    </div>
+                    <!--<p style="text-align: center;"> OR</p>
+                    <br />
+                    <div class="form-group clearfix">
+                        <div class="submit-btn relative">
+
+                            <input type="button" id="user_login_market_place" value="Sign In with Market Place">
+                            <div class="loader"><img id="login_loader" src="/images/loader.gif" alt="loader" style="display: none;"></div>
+                        </div>
+                    </div>-->
+                    </form>
+                    <div class="text-center clearfix">
+                        <span class="dont-have-account">Don’t have an Account ?<a class="signup-btn">Sign Up</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--start login popup market place -->
+<div class="black-bg clearfix" id="login-popup-market-place" style="display: none;">
+    <div class="display-table">
+        <div class="display-table-cells">
+            <div class="loginBox">
+                <div class="login-icon">
+                    <div class="display-table">
+                        <div class="display-table-cell">
+                            <img src="/images/login-icon.png" alt="" />
+                        </div>
+                    </div>
+                </div>
+                <div class="close-btn"><img src="/images/close-btn.png" alt="" /></div>
+                <!--<div class="heads text-center">Sign In With Market Place</div>-->
+                <span class="text-center">Enter Your Sign in Details Below:</span>
+                <div class="login-forms" id="user_login_form_market_place">
+                    <?php echo $this->Form->create('loginFromMarketPlace', ['url' => 'user/login-market-place', "id" => "login-form-market-place"]); ?>
+                    <div class="form-group clearfix">
+                        <label>User Email*</label>
+                        <div class="relative input-loader-box clearfix">
+                            <?php echo $this->Form->control('username', ["class" => "form-control", "label" => false, "value" => isset($_COOKIE['username']) ? $_COOKIE['username'] : '', "Placeholder" => "Email"]); ?>
+                        </div>
+                    </div>
+                    <div class="form-group clearfix">
+                        <label>Password*</label>
+                        <?php echo $this->Form->control('password', ["type" => "password", "class" => "form-control", "label" => false, "value" => isset($_COOKIE['password']) ? $_COOKIE['password'] : '', "Placeholder" => "Password"]); ?>
+                    </div>
+
+                    <div class="form-group clearfix">
+                        <div class="half pull-left">
+                            <div class="custom-checkbox">
+                                <label class="checkbox-container">Remember me
+                                    <input id="login_checkbox" type="checkbox" name="rememberMe" <?php echo isset($_COOKIE['username']) && isset($_COOKIE['password']) ? 'checked' : ''; ?>>
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-group clearfix" style="overflow: hidden;">
+                        <label class="error-message error" style="display: none"></label>
+                    </div>
+                    <div class="form-group clearfix">
+                        <div class="submit-btn relative">
+                            <input type="submit" id="user_login_market" value="Sign In">
+                            <div class="loader"><img id="login_loader_market" src="/images/loader.gif" alt="loader" style="display: none;"></div>
+                        </div>
+                    </div>
+                    <p style="text-align: center;"> OR</p>
+                    <br />
+                    <div class="form-group clearfix">
+                        <div class="submit-btn relative">
+
+                            <input type="button" id="login-btn" class="login-btn" value="Sign In with AussieDigital">
+
+                        </div>
+                    </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--start forgot popup-->
+<div class="black-bg clearfix" id="forgot-popup" style="display: none;">
+    <div class="display-table">
+        <div class="display-table-cells">
+            <div class="loginBox">
+                <div class="login-icon">
+                    <div class="display-table">
+                        <div class="display-table-cell">
+                            <img src="/images/forgot-icon.png" alt="" />
+                        </div>
+                    </div>
+                </div>
+                <div class="close-btn"><img src="/images/close-btn.png" alt="" /></div>
+                <div class="heads text-center">Forgot Password</div>
+                <span class="text-center">Enter the Email registerd to your Account. </span>
+                <label id="forget_msg" class="text-center error"></label>
+                <div class="login-forms">
+                    <?php echo $this->Form->create('forget_password', ['url' => 'user/forget-password', "id" => "forget_password"]); ?>
+                    <div class="form-group clearfix">
+                        <label>Email*</label>
+                        <input type="email" class="form-control" name="forget_email" placeholder="Email">
+                    </div>
+                    <div class="form-group clearfix">
+
+                        <div class="submit-btn relative">
+                            <input type="submit" value="submit" id="forget_submit">
+                            <div class="loader"><img id="forget_loader" src="/images/loader.gif" alt="loader" style="display: none;"></div>
+                        </div>
+                    </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--start signup popup-->
+<div class="black-bg clearfix" id="signup-popup" style="display: none;">
+    <div class="display-table">
+        <div class="display-table-cells">
+            <div class="loginBox">
+                <div class="login-icon">
+                    <div class="display-table">
+                        <div class="display-table-cell">
+                            <img src="/images/sign-icon.png" alt="" />
+                        </div>
+                    </div>
+                </div>
+                <div class="close-btn"><img src="/images/close-btn.png" alt="" /></div>
+                <div class="heads text-center" id="register_welcome_msg">Sign Up</div>
+                <span class="text-center" id="2FA_msg">Sign up to start your session </span>
+                <span class="second_verification_msg" style="color: green;text-align: center;"></span>
+                <div id="second_step" style="display: none;" class="login-forms">
+<!--                    --><?php //echo $this->Form->create('user', ['url' => 'user/users/second_step_verification', "id" => "secondStepForm"]); ?>
+<!--                    <div class="form-group" style="text-align: center">-->
+<!--                        <img id="qrImage" src="/img/blank.png" alt="2FA">-->
+<!--                    </div>-->
+<!--                    <div class="form-group clearfix">-->
+<!--                        <div class="half mobile-half pull-left" style="width: 100%;">-->
+<!--                            <div class="relative input-loader-box clearfix">-->
+<!--                                --><?php //echo $this->Form->control('verification_code', ["class" => "form-control", "label" => false, "Placeholder" => "Verification Code", "id" => "verification_code"]); ?>
+<!--                            </div>-->
+<!--                            <label id="invalid_code_msg" class="error"></label>-->
+<!--                        </div>-->
+<!--                        --><?php //echo $this->Form->control("secret_key", ["type" => "hidden", "id" => "secret_key"]); ?>
+<!--                        --><?php //echo $this->Form->control("second_step_id", ["type" => "hidden", "id" => "second_step_id"]); ?>
+<!--                    </div>-->
+<!---->
+<!--                    <div class="form-group clearfix">-->
+<!--                        <div class="submit-btn relative">-->
+<!--                            <input type="submit" value="Verify" id="second_step_submit">-->
+<!--                            <div class="loader"><img id="verify_loader" src="/images/loader.gif" alt="loader" style="display: none;"></div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+                    <span>Note: You have successfully registered. Please check your mail to verify your account.</span>
+<!--                    <span><strong>Note: It is recommended that you should complete this step, however it can be done later also.</strong></span>-->
+                    </form>
+                </div>
+                <div class="login-forms" id="user_register_form">
+
+                    <?php echo $this->Form->create('user', ['url' => 'user/register', "id" => "registerForm"]); ?>
+                    <div class="form-group clearfix">
+                        <div class="half mobile-half pull-left">
+                            <label>User Name*</label>
+                            <div class="relative input-loader-box clearfix">
+                                <?php echo $this->Form->control('username', ["class" => "form-control", "label" => false, "Placeholder" => "Username", "autocomplete" => "off", "id" => "register-username"]); ?>
+                                <div class="input-loader"><img id="username_loader" alt="loader" style="display: none;" src="/images/loader.gif"></div>
+                            </div>
+                            <label id="already_username_error" class="error"></label>
+                        </div>
+                        <div class="half pull-right">
+                            <label>Name*</label>
+
+                            <?php echo $this->Form->control('name', ["class" => "form-control", "label" => false, "Placeholder" => "Name"]); ?>
+                        </div>
+                    </div>
+                    <div class="form-group clearfix">
+                        <div class="half mobile-half pull-left">
+                            <label>Email*</label>
+                            <div class="relative input-loader-box clearfix">
+                                <?php echo $this->Form->control('email', ["class" => "form-control", "label" => false, "Placeholder" => "Email", "id" => "register-email"]); ?>
+                                <div class="input-loader"><img id="email_loader" alt="loader" style="display: none;" src="/images/loader.gif"></div>
+                            </div>
+                            <label id="already_email_error" class="error"></label>
+                        </div>
+                        <div class="half pull-right">
+                            <label>Phone No.*</label>
+                            <div class="relative input-loader-box clearfix">
+                            <?php echo $this->Form->control('phone_number', ["class" => "form-control", "label" => false, "Placeholder" => "Phone Number"]); ?>
+                            <div class="input-loader"><img id="phone_loader" alt="loader" style="display: none;" src="/images/loader.gif"></div>
+                          </div>
+                        </div>
+                        <label id="already_phone_error" class="error"></label>
+                    </div>
+                    <div class="form-group clearfix">
+                        <div class="half mobile-half pull-left">
+                            <label>Password*</label>
+                            <?php echo $this->Form->control('password', ["class" => "form-control", "label" => false, "Placeholder" => "Password", "id" => "sign-password"]); ?>
+                        </div>
+                        <div class="half pull-right">
+                            <label>Referral Code</label>
+                            <?php echo $this->Form->control('referral_code', ["class" => "form-control", "label" => false, "Placeholder" => "Referral Code", "value" => isset($refer_code) ? $refer_code : ""]); ?>
+                        </div>
+                    </div>
+                    <div class="form-group clearfix">
+                        <div class="half mobile-half pull-left">
+                            <label>Retype Password*</label>
+                            <?php echo $this->Form->control('confirm_password', ["type" => "password", "class" => "form-control", "label" => false, "Placeholder" => "Retype Password", "id" => "confirm_password"]); ?>
+                        </div>
+                        <div class="half mobile-half pull-right">
+                            <label>Country*</label>
+                            <?php echo $this->Form->control('country', ['options' => $countries, "class" => "form-control country_dropdown", "label" => false, "id" => "country", "empty" => "--Select Country--"]); ?>
+                            <span class = "select_error" style="color:#d41818!important;font-size: 15px!important;line-height: 14px;margin-top: 8px;"></span>
+                        </div>
+                    </div>
+                    <div class="form-group clearfix">
+                        <div class="pull-left">
+                            <div class="form-group clearfix">
+                                 <?= $this->Recaptcha->display(); ?>
+                                <!--<h2 type="text" id="mainCaptcha1"></h2>
+                                <p><input type="button" id="refresh1"  value = "REFRESH" onclick="Captcha();"/></p>
+                                <input type="text" id="txtInput1" class="form-control" style="width:110%" autocomplete="off"/>
+
+                                <span style="color:red" id = "error-captcha1"></span>-->
+                                 <label class="error-message error" style="display: none"></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group clearfix">
+                        <div class="">
+                            <div class="custom-checkbox">
+                                <label class="checkbox-container">I Agree with the <a href="/terms-conditions" target="_blank" style="color:white;">Terms &amp; Conditions.</a>
+                                    <input type="checkbox" name="agree_condition" id="agree_condition">
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <label id="register_error_msg" class="error" style="text-align: center;"></label>
+                    <div class="form-group clearfix">
+                        <div class="submit-btn relative">
+                            <input type="submit" value="Register" id="register_submit">
+                            <div class="loader"><img id="register_loader" src="/images/loader.gif" alt="loader" style="display: none;"></div>
+                        </div>
+                    </div>
+                    </form>
+                    <div class="text-center clearfix">
+                        <span class="dont-have-account">Have an Account ?<a class="login-btn">Sign In</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--start video popup-->
+<!--<div class="black-bg clearfix" id="video-popup" style="display: none;">
+    <div class="display-table">
+        <div class="display-table-cells">
+            <div class="loginBox no-padding">
+                <div class="close-btn"><img src="images/close-btn.png" alt="" /></div>
+                <div class="video-forms">
+                    <iframe src="https://www.youtube.com/embed/9F97sgZVaYU?enablejsapi=1&version=3&playerapiid=ytplayer&autoplay=1" id="popup-youtube-player" frameborder="0"  allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>-->
+
+<!--start login popup-->
+<div class="black-bg clearfix" id="join-our-team" style="display: none;">
+    <div class="display-table">
+        <div class="display-table-cells">
+            <div class="loginBox">
+                <div class="close-btn"><img src="/images/close-btn.png" alt="" /></div>
+                <div class="heads text-center" style="display: none;" id="join_success_msg">
+                    Thank to submit your detail we will contact you soon.
+                </div>
+                <div id="join_form">
+                    <div class="heads text-center">Join Our Team</div>
+                    <span class="text-center">Enter Your Details Below:</span>
+                    <div class="login-forms">
+                        <?php echo $this->Form->create('user', ['url' => '/join-team', "id" => "user_join_form"]); ?>
+                        <!--<form id="user_join_form" method="POST" action="">-->
+                        <div class="form-group clearfix">
+                            <label>Name*</label>
+                            <input type="text" class="form-control" placeholder="Name" name="team_name" id="team_name">
+                        </div>
+                        <div class="form-group clearfix">
+                            <label>LinkedIn Address*</label>
+                            <input type="text" class="form-control" placeholder="LinkedIn Address" name="team_linkdn_add" id="team_linkdn_add">
+                        </div>
+                        <div class="form-group clearfix">
+                            <label>Telephone*</label>
+                            <input type="text" class="form-control" placeholder="Phone" id="team_phone" name="team_phone">
+                        </div>
+                        <div class="form-group clearfix">
+                            <label>Email*</label>
+                            <input type="text" class="form-control" placeholder="Email Address" name="team_email" id="team_email">
+                        </div>
+                        <div class="form-group clearfix">
+                            <label>Which area you are interested in*</label>
+                            <textarea class="form-control" id="team_interest" name="team_interest" placeholder="Interest"></textarea>
+                        </div>
+                        <div class="form-group clearfix">
+                            <div class="submit-btn relative">
+                                <input type="submit" value="Submit" id="join_team_submit">
+                                <div class="loader"><img id="join_team_loader" src="/images/loader.gif" alt="" style="display: none;"></div>
+                            </div>
+                        </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+<?php
+echo $this->Html->script([
+    "site/jquery.min.js",
+    "site/ion.rangeSlider.min.js",
+    "site/wow.js",
+    "site/loading-bar.js",
+    "/js/user/jquery.countdown.js",
+    "site/function.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.17.0/jquery.validate.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.17.0/additional-methods.min.js"
+    
+]);
+?>
+<script>
+    function setCookie(cname, cvalue, exdays) {
+        var d = new Date();
+        d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
+        var expires = "expires=" + d.toUTCString();
+        document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+    }
+
+    function getCookie(cname) {
+        var name = cname + "=";
+        var decodedCookie = decodeURIComponent(document.cookie);
+        var ca = decodedCookie.split(';');
+        for (var i = 0; i < ca.length; i++) {
+            var c = ca[i];
+            while (c.charAt(0) == ' ') {
+                c = c.substring(1);
+            }
+            if (c.indexOf(name) == 0) {
+                return c.substring(name.length, c.length);
+            }
+        }
+        return "";
+    }
+
+    function delete_cookie(name) {
+        document.cookie = name + '=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+    }
+</script>
+<script>
+     $(function () {
+         // $('.yourCountdownContainer').countdown({
+         //     date: 'Oct 5, 2019 15:37:25'
+         // });
+         var t = "July 29, 2019 16:00:00";
+         var countDownDate = new Date(t).getTime() - (new Date().getTimezoneOffset() * 60 * 1000);
+         var ts = new Date(countDownDate),
+         newYear = true;
+
+         if((new Date()) > ts){
+             // The new year is here! Count towards something else.
+             // Notice the *1000 at the end - time must be in milliseconds
+             ts = (new Date()).getTime() + 200*24*60*60*1000;
+             newYear = false;
+         }
+         //ts = (new Date()).getTime() + 200*24*60*60*1000;
+         $('.yourCountdownContainer').countdown({
+                 timestamp	: ts,
+             callback	: function(days, hours, minutes, seconds){
+
+                 var message = "";
+
+                 message += days + " day" + ( days==1 ? '':'s' ) + ", ";
+                 message += hours + " hour" + ( hours==1 ? '':'s' ) + ", ";
+                 message += minutes + " minute" + ( minutes==1 ? '':'s' ) + " and ";
+                 message += seconds + " second" + ( seconds==1 ? '':'s' ) + " <br />";
+
+                 if(newYear){
+                     message += "left until the new year!";
+                 }
+                 else {
+                     message += "left to 49 days from now!";
+                 }
+
+                 //note.html(message);
+             }
+         });
+     });
+    $(document).ready(function() {
+
+        $("#example_id").ionRangeSlider({
+            min: 0,
+            max: 25000000000,
+            from: 0,
+            postfix: " AUD",
+        });
+
+
+
+        var slider = $("#example_id").data("ionRangeSlider");
+        //fetch the number of distributed tokens and update the slide values below
+
+        //        $.ajax({
+        //            url: '/distributed-tokens',
+        //            dataType: 'json',
+        //            success: function (response) {
+        //                if (typeof (response['status']) != "undefined" && response["status"] && typeof (response["data"]) != "undefined") {
+        //                    if (response['data']) {
+        //                        slider.update({
+        //                            from: response['data']['distributedTokens'],
+        //                            max: response['data']['totalSupply']
+        //                        });
+        //                    }
+        //                }
+        //            }
+        //        })
+
+        $("#white_paper_form").validate({
+            rules: {
+                whitepaper_email: {
+                    required: true,
+                    email: true
+                }
+            }
+        });
+
+        $("#user_join_form").validate({
+            rules: {
+                team_name: {
+                    required: true
+                },
+                team_linkdn_add: {
+                    required: true
+                },
+                team_phone: {
+                    required: true
+                },
+                team_email: {
+                    required: true,
+                    email: true,
+                },
+                team_interest: {
+                    required: true
+                },
+            },
+            submitHandler: function(form) {
+
+                $.ajax({
+                    url: form.action,
+                    type: form.method,
+                    data: $(form).serialize(),
+                    dataType: 'json',
+                    beforeSend: function() {
+                        $("#join_team_loader").show();
+                        $("#join_team_submit").val("loading...");
+                        $("#join_team_submit").attr("disabled", true);
+                    },
+                    success: function(response) {
+                        $("#join_team_loader").hide();
+                        $("#join_team_submit").val("submit");
+                        $("#join_team_submit").attr("disabled", false);
+                        $("#join_form").hide();
+                        $("#join_success_msg").css("display", "block");
+                    }
+                });
+            }
+        });
+
+        $("#forget_password").validate({
+            rules: {
+                forget_email: {
+                    required: true,
+                    email: true
+                },
+            },
+            submitHandler: function(form) {
+                $.ajax({
+                    url: form.action,
+                    type: form.method,
+                    data: $(form).serialize(),
+                    dataType: 'json',
+                    beforeSend: function() {
+                        $("#forget_loader").show();
+                        $("#forget_submit").val("loading...");
+                        $("#forget_submit").attr("disabled", true);
+                    },
+                    success: function(response) {
+                        $("#forget_loader").hide();
+
+                        if (response.status) {
+                            $("#forget_msg").removeClass("error");
+                            $("#forget_msg").css("color", "#75f9a0");
+                            $("#forget_msg").text(response.message);
+                        } else {
+                            $("#forget_msg").addClass("error");
+                            $("#forget_msg").text(response.message);
+                        }
+                        $("#forget_submit").val("submit");
+                        $("#forget_submit").attr("disabled", false);
+                    }
+                });
+            }
+        });
+
+        $("#contact-form").validate({
+            rules: {
+                contact_name: {
+                    required: true,
+                },
+                contact_email: {
+                    required: true,
+                    email: true
+                },
+                contact_phone: {
+                    //                    required: true,
+                    number: true
+                },
+                contact_comment: {
+                    required: true,
+                },
+            },
+            submitHandler: function(form) {
+                $.ajax({
+                    url: form.action,
+                    type: form.method,
+                    data: $(form).serialize(),
+                    dataType: 'json',
+                    beforeSend: function() {
+                        $("#contact_loader").show();
+                    },
+                    success: function(response) {
+                        $("#contact_loader").hide();
+                        $("#contact_us_msg").fadeIn();
+                        if (response['status']) {
+                            $("#contact-name").val("");
+                            $("#contact-email").val("");
+                            $("#contact-phone").val("");
+                            $("#contact-comment").val("");
+
+                            $("#contact_us_msg").css("color", "green");
+                            $("#contact_us_msg").css("display", "block");
+                            $("#contact_us_msg").html(response['message']);
+                            grecaptcha.reset();
+                            setTimeout(function() {
+                                $("#contact_us_msg").fadeOut();
+                            }, 4000);
+                        } else {
+
+                            $("#contact_us_msg").css("color", "red");
+                            $("#contact_us_msg").html(response['message']);
+                            grecaptcha.reset();
+                            setTimeout(function() {
+                                $("#contact_us_msg").fadeOut();
+                            }, 4000);
+                        }
+                    }
+                });
+            }
+        });
+
+        $("#login-form").validate({
+            rules: {
+                username: {
+                    required: true,
+                },
+                password: {
+                    required: true,
+                },
+            },
+            submitHandler: function(form) {
+             /* var string1 = removeSpaces(document.getElementById('mainCaptcha').value);
+
+              var string2 = removeSpaces(document.getElementById('txtInput').value);
+
+              if (string1 != string2){
+                     $('#error-captcha').text("Invalid captcha");
+                     return false;
+                   }*/
+
+
+                $.ajax({
+                    url: form.action,
+                    type: form.method,
+                    data: $(form).serialize(),
+                    dataType: 'json',
+                    beforeSend: function() {
+                        $(".error-message").html('').hide();
+                        $('#login_loader').show();
+                        $("#user_login").val("loading...");
+                        $("#user_login").attr("disabled", true);
+                    },
+                    success: function(response) {
+                        var username = $(form).find("input[name='username']").val();
+                        var password = $(form).find("input[name='password']").val();
+                        var rememberMe = $(form).find("input[name='rememberMe']").is(":checked");
+
+                        $('#login_loader').hide();
+                        if (response.status == -1) {
+                            $(".error-message").html(response["message"]).show();
+                            grecaptcha.reset();
+                        } else if (response.status == 1) {
+                            $("#user_login_form").hide();
+                            $("#second_step_login").show();
+                            $("#user_id").val(response.user_id);
+                            if (rememberMe) {
+                                setCookie('username', username, 7);
+                                setCookie('password', password, 7);
+                            } else {
+                                delete_cookie('username');
+                                delete_cookie('password');
+                            }
+
+                        } else if (response.status == 2) {
+                            if (rememberMe) {
+                                setCookie('username', username, 7);
+                                setCookie('password', password, 7);
+                            } else {
+                                delete_cookie('username');
+                                delete_cookie('password');
+                            }
+                            window.location.href = "<?php echo $this->Url->build('/user'); ?>"
+                        } else {
+                            $(".error-message").html(response["message"]).show();
+                        }
+                        $("#user_login").val("Sign In");
+                        $("#user_login").attr("disabled", false);
+                    }
+                });
+            }
+        });
+
+        $("#secondStepLoginForm").validate({
+            rules: {
+                login_verification_code: {
+                    required: true,
+                }
+            },
+            submitHandler: function(form) {
+                $.ajax({
+                    url: form.action,
+                    type: form.method,
+                    data: $(form).serialize(),
+                    dataType: 'json',
+                    beforeSend: function() {
+                        $("#second_step_error").html('').hide();
+                        $('#login_verify_loader').show();
+                        $("#second_login_submit").val("loading...");
+                        $("#second_login_submit").attr("disabled", true);
+                    },
+                    success: function(response) {
+                        $('#login_verify_loader').hide();
+                        if (response.status) {
+                            window.location.href = "<?php echo $this->Url->build('/user'); ?>"
+                        } else {
+                            $("#second_step_error").html("Invalid code").show();
+                        }
+                        $("#second_login_submit").val("Verify");
+                        $("#second_login_submit").attr("disabled", false);
+                    }
+                });
+            }
+        });
+
+        $("#registerForm").validate({
+            rules: {
+                username: {
+                    required: true,
+                },
+                email: {
+                    required: true,
+                    email: true
+                },
+                password: {
+                    required: true,
+                },
+                name: {
+                    required: true,
+                },
+                phone_number: {
+                    required: true,
+                    number: true,
+                    minlength: 8,
+                    maxlength:12
+                },
+                country:{
+                    selectcheck: true
+                },
+                confirm_password: {
+                    required: true,
+                    equalTo: "#sign-password"
+                },
+                agree_condition: {
+                    required: true,
+                }
+            },
+            errorPlacement: function(error, element) {
+                if (element.attr("name") == "username") {
+                    $("#register-username").addClass("error");
+                    $("input#register-username").after(error);
+                }
+                if (element.attr("name") == "email") {
+                    $("#register-email").addClass("error");
+                    $("input#register-email").after(error);
+                }
+                if (element.attr("name") == "password") {
+                    $("#sign-password").addClass("error");
+                    $("input#sign-password").after(error);
+                }
+                if (element.attr("name") == "name") {
+                    $("#name").addClass("error");
+                    $("input#name").after(error);
+                }
+                if (element.attr("name") == "phone_number") {
+                    $("#phone-number").addClass("error");
+                    $("input#phone-number").after(error);
+                }
+                if (element.attr("name") == "confirm_password") {
+                    $("#confirm_password").addClass("error");
+                    $("input#confirm_password").after(error);
+                }
+
+                if (element.attr("name") == "agree_condition") {
+                    $("#agree_condition").addClass("error");
+                    $("input#agree_condition").after(error);
+                }
+            },
+            submitHandler: function(form) {
+
+              /*var string1 = removeSpaces(document.getElementById('mainCaptcha1').value);
+
+              var string2 = removeSpaces(document.getElementById('txtInput1').value);
+              if (string1 != string2){
+                     $('#error-captcha1').text("Invalid captcha");
+                     return false;
+                   }*/
+                $.ajax({
+                    url: form.action,
+                    type: form.method,
+                    data: $(form).serialize(),
+                    dataType: 'json',
+                    beforeSend: function() {
+                        $("#register_loader").show();
+                        $("#register_error_msg").html("").hide();
+                        $("#register_submit").val("loading...");
+                        $("#register_submit").attr("disabled", true);
+                    },
+                    success: function(response) {
+                        $("#register_loader").hide();
+                        if (response.status == -1) {
+                            // grecaptcha.reset();
+                            $("#register_error_msg").html(response.message).show();
+                        } else if (response.status == 1) {
+                            $("#user_register_form").hide();
+                            // $("#qrImage").attr("src", response.qrImage);
+                            // $("#secret_key").val(response.secretKey);
+                            // $("#second_step_id").val(response.user_id);
+                            // $("#2FA_msg").html(response.message);
+                            // $("#verification-code").val("");
+                            $("#second_step").show();
+                        } else if (response.status == 2) {
+                            $("#user_register_form").hide();
+                            $("#second_step").hide();
+                            $("#register_welcome_msg").html(response.message);
+                        } else {
+                            $("#register_error_msg").html(response.message).show();
+                        }
+                        $("#register_submit").val("Register");
+                        $("#register_submit").attr("disabled", false);
+                    }
+                });
+            }
+        });
+
+         jQuery.validator.addMethod('selectcheck', function (value) {
+
+        if(value == ''){
+        $('.select_error').text("This field is required.");
+        return false;
+        }else{
+        $('.select_error').text("");
+        return true;
+        }
+    });
+
+
+        $("#secondStepForm").validate({
+            rules: {
+                verification_code: {
+                    required: true,
+                }
+            },
+            submitHandler: function(form) {
+                $.ajax({
+                    url: form.action,
+                    type: form.method,
+                    data: $(form).serialize(),
+                    dataType: 'json',
+                    beforeSend: function() {
+                        $("#verify_loader").show();
+                        $("#second_step_submit").val("loading...");
+                        $("#second_step_submit").attr("disabled", true);
+                    },
+                    success: function(response) {
+                        $("#verify_loader").hide();
+
+                        if (response['status'] == 1) {
+                            $("#user_register_form").hide();
+                            $("#2FA_msg").html("");
+                            $("#register_welcome_msg").html(response.message);
+                            $("#second_step").hide();
+                        } else {
+                            $("#invalid_code_msg").html("Invalid code").show();
+                        }
+                        $("#second_step_submit").val("Verify");
+                        $("#second_step_submit").attr("disabled", false);
+                    }
+                });
+            }
+        });
+
+        $(document).on('keyup', "#register-username", function() {
+            var username = $("#register-username").val();
+            if (username) {
+                $.ajax({
+                    url: "<?php echo $this->Url->build('user/users/checkUsername'); ?>",
+                    type: "post",
+                    data: {
+                        username: username,
+                    },
+                    beforeSend: function() {
+                        $("#username_loader").show();
+                    },
+                    success: function(result) {
+                        $("#username_loader").hide();
+                        if (result == 1) {
+
+                            $("#already_username_error").html("Username already used, please try another username.").show();
+                            $("#register_submit").attr("disabled", 'disabled');
+                        } else {
+                            //                            $("#already_username_error").html("");
+                            $("#register_submit").removeAttr("disabled");
+                        }
+                    }
+                });
+            }
+        });
+
+        $(document).on('keyup', "#phone-number", function() {
+            var phone = $("#phone-number").val();
+            if (phone) {
+                $.ajax({
+                    url: "<?php echo $this->Url->build('user/users/checkPhonenumber'); ?>",
+                    type: "post",
+                    data: {
+                        phone: phone,
+                    },
+                    beforeSend: function() {
+                        $("#phone_loader").show();
+                    },
+                    success: function(result) {
+                        $("#phone_loader").hide();
+                        if (result == 1) {
+
+                            $("#already_phone_error").html("phone number already used.").show();
+                            $("#register_submit").attr("disabled", 'disabled');
+                        } else {
+                             $("#already_phone_error").html("");
+                            $("#register_submit").removeAttr("disabled");
+                        }
+                    }
+                });
+            }
+        });
+
+        $(document).on('keyup', "#register-email", function() {
+            var email = $("#register-email").val();
+            if (email) {
+                $.ajax({
+                    url: "<?php echo $this->Url->build('user/users/checkEmail'); ?>",
+                    type: "post",
+                    data: {
+                        email: email,
+                    },
+                    beforeSend: function() {
+                        $("#email_loader").show();
+                    },
+                    success: function(result) {
+                        $("#email_loader").hide();
+                        if (result == 1) {
+                            $("#already_email_error").html("Email already used, please try another email.").show();
+                            $("#register_submit").attr("disabled", 'disabled');
+                        } else {
+                            $("#already_email_error").html("");
+                            $("#register_submit").removeAttr("disabled");
+                        }
+                    }
+                });
+            }
+        });
+
+        $(document).on("keydown", "#register-username", function(e) {
+            $("#already_username_error").html("");
+            if (e.which == 32) {
+                $("#already_username_error").html("Space is not allowed in username.").show();
+                return false;
+            }
+        });
+
+        $(document).on("click", ".email_verification_code", function() {
+            var id = $("#second_step_id").val();
+            if (id) {
+                $.ajax({
+                    url: "<?php echo $this->Url->build('/sendcode'); ?>",
+                    type: "post",
+                    data: {
+                        id: id
+                    },
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(response) {
+                        $(".second_verification_msg").fadeIn();
+                        $(".second_verification_msg").html(response.message);
+                        setTimeout(function() {
+                            $(".second_verification_msg").fadeOut();
+                        }, 5000);
+                    }
+                });
+            }
+        });
+        //        $('.parallax').scrolly({bgParallax: true});
+    });
+
+    /** single sign-on from market place added by niraj lal rahi */
+
+    $("#login-form-market-place").validate({
+        rules: {
+            email: {
+                required: true,
+            },
+            password: {
+                required: true,
+            },
+        },
+        submitHandler: function(form) {
+            $.ajax({
+                url: form.action,
+                type: form.method,
+                data: $(form).serialize(),
+                dataType: 'json',
+                beforeSend: function() {
+                    $(".error-message").html('').hide();
+                    $('#login_loader_market').show();
+                    $("#user_login_market").val("loading...");
+                    $("#user_login_market").attr("disabled", true);
+                },
+                success: function(response) {
+                    var username = $(form).find("input[name='email']").val();
+                    var password = $(form).find("input[name='password']").val();
+                    var rememberMe = $(form).find("input[name='rememberMe']").is(":checked");
+
+                    $('#login_loader_market').hide();
+                    if (!response.status) {
+
+                        $(".error-message").html(response["message"]).show();
+                        $("#user_login_market").val("Sign In");
+                        $("#user_login_market").attr("disabled", false);
+                        //grecaptcha.reset();
+                    } else if (response.status == 1) {
+                        $("#user_login_form").hide();
+                        $("#second_step_login").show();
+                        $("#user_id").val(response.user_id);
+                        if (rememberMe) {
+                            setCookie('username', username, 7);
+                            setCookie('password', password, 7);
+                        } else {
+                            delete_cookie('username');
+                            delete_cookie('password');
+                        }
+
+                    } else if (response.status == 2) {
+                        if (rememberMe) {
+                            setCookie('username', username, 7);
+                            setCookie('password', password, 7);
+                        } else {
+                            delete_cookie('username');
+                            delete_cookie('password');
+                        }
+                        window.location.href = "<?php echo $this->Url->build('/user'); ?>"
+                    } else {
+                        $(".error-message").html(response["message"]).show();
+                    }
+                    $("#user_login_market").val("Sign In");
+                    $("#user_login_market").attr("disabled", false);
+                }
+            });
+        }
+    });
+
+
+    /* end here */
+</script>
+
+<script>
+    $(document).ready(function() {
+        $('.videoSlider').owlCarousel({
+            stagePadding: 0,
+            loop: false,
+            margin: 10,
+            nav: true,
+            autoplay: false,
+            smartSpeed: 1000,
+            autoplayTimeout: 5000,
+            autoplayHoverPause: true,
+            items: 3,
+            navRewind: false
+        });
+    });
+</script>
+<script>
+    $(document).ready(function() {
+        $(".showVideo").click(function() {
+            var url = $(this).attr('data-');
+            $('.videoBox iframe').attr('src', url);
+        });
+        $(".videoSlider .item a").click(function() {
+            $('.videoSlider .item a').removeClass('active');
+            $(this).addClass('active');
+        });
+    });
+</script>
+
+<script>
+   jQuery(document).ready(function($) {
+       
+        $.each($('.timer_time'),function () {
+            var t = $(this).html();
+            var countDownDate = new Date(t).getTime() - (new Date().getTimezoneOffset() * 60 * 1000);
+            var ts = new Date(countDownDate),
+                newYear = true;
+
+            if((new Date()) > ts){
+                // The new year is here! Count towards something else.
+                // Notice the *1000 at the end - time must be in milliseconds
+                ts = (new Date()).getTime() + 200*24*60*60*1000;
+                newYear = false;
+            }
+            //alert($(this).next('.stakeTimer_Rights').find('.countdown').attr('class'));
+            $(this).next('.stakeTimer_Rights').find('.countdown').countdown({
+                timestamp   : ts,
+                callback    : function(days, hours, minutes, seconds){
+                    //console.log( "days == > ", days);
+
+
+
+                }
+            });
+
+        });
+        $.each($(".countDays"),function () {
+            $.each($(this).find(".position"),function(index,val){
+                if(index > 2)
+                    $(this).addClass("hide");
+            });
+        });
+
+    });
+</script>
+
+<script>
+    jQuery(document).ready(function($) {
+
+        $("#our_whitepaper").on('click', function() {
+            $(this).toggle();
+            $("#white_paper_form").toggle();
+        });
+
+
+    });
+</script>
+
+<?php if (isset($refer_code)) { ?>
+<script>
+    $('document').ready(function() {
+
+        $(".signup-btn").click();
+    })
+</script>
+<?php } ?>
+<?php
+echo $this->Html->script([
+    "site/canvasdots.min.js",
+    'site/owl.carousel.js','user/jquery.countdown.js'
+]);
+?>
+
+<!--<script type = "text/javascript">
+
+
+Captcha();
+
+
+function Captcha(){
+    var alpha = new Array('A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z',
+   'a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z',
+       '0','1','2','3','4','5','6','7','8','9');
+    var i;
+    for (i=0;i<6;i++){
+        var a = alpha[Math.floor(Math.random() * alpha.length)];
+        var b = alpha[Math.floor(Math.random() * alpha.length)];
+        var c = alpha[Math.floor(Math.random() * alpha.length)];
+        var d = alpha[Math.floor(Math.random() * alpha.length)];
+        var e = alpha[Math.floor(Math.random() * alpha.length)];
+        var f = alpha[Math.floor(Math.random() * alpha.length)];
+        var g = alpha[Math.floor(Math.random() * alpha.length)];
+                     }
+        var code = a + ' ' + b + ' ' + ' ' + c + ' ' + d + ' ' + e + ' '+ f + ' ' + g;
+        document.getElementById("mainCaptcha").innerHTML = code
+    document.getElementById("mainCaptcha").value = code
+    document.getElementById("mainCaptcha1").innerHTML = code
+document.getElementById("mainCaptcha1").value = code
+      }
+function ValidCaptcha(){
+    var string1 = removeSpaces(document.getElementById('mainCaptcha').value);
+    var string2 =         removeSpaces(document.getElementById('txtInput').value);
+    if (string1 == string2){
+           return true;
+    }else{
+         return false;
+         }
+}
+function removeSpaces(string){
+    return string.split(' ').join('');
+}
+
+</script>-->
+
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+    var Tawk_API = Tawk_API || {},
+        Tawk_LoadStart = new Date();
+    (function() {
+        var s1 = document.createElement("script"),
+            s0 = document.getElementsByTagName("script")[0];
+        s1.async = true;
+        s1.src = 'https://embed.tawk.to/5c9da7ea6bba460528003ac4/default';
+        s1.charset = 'UTF-8';
+        s1.setAttribute('crossorigin', '*');
+        s0.parentNode.insertBefore(s1, s0);
+    })();
+</script>
+<!--End of Tawk.to Script-->
+<!--<script>
+    // Set the date we're counting down to
+    var countDownDate = new Date("Oct 5, 2019 15:37:25").getTime();
+
+    // Update the count down every 1 second
+    var x = setInterval(function() {
+
+        // Get today's date and time
+        var now = new Date().getTime();
+
+        // Find the distance between now and the count down date
+        var distance = countDownDate - now;
+
+        // Time calculations for days, hours, minutes and seconds
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        // Output the result in an element with id="demo"
+        document.getElementById("demo").innerHTML = days + "d " + hours + "h "
+            + minutes + "m " + seconds + "s ";
+
+        // If the count down is over, write some text
+        if (distance < 0) {
+            clearInterval(x);
+            document.getElementById("demo").innerHTML = "EXPIRED";
+        }
+    }, 1000);
+</script>-->
+
+
+
+</body>
+
+</html>
